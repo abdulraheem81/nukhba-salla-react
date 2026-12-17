@@ -2908,6 +2908,80 @@
       ]
     },
     {
+      "key": "f830d95b-dc67-534d-a2da-98cd75e3d425",
+      "title": {
+        "ar": "كود HTML مخصص",
+        "en": "Custom HTML"
+      },
+      "icon": "sicon-code",
+      "path": "home.nukhba-html",
+      "is_default": true,
+      "fields": [
+        {
+          "id": "tag",
+          "key": "340a5984-7c07-53c8-801b-bb3190ba94ca",
+          "required": false,
+          "type": "string",
+          "format": "text",
+          "label": "النص الصغير",
+          "icon": "sicon-format-text-alt",
+          "value": "قبل أن تطلب"
+        },
+        {
+          "id": "title",
+          "key": "54197170-8f9d-54d8-a2cd-46a8fad28a94",
+          "required": false,
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "value": "دليل المقاسات"
+        },
+        {
+          "id": "html",
+          "key": "b1a84fc7-765a-509e-b3c6-da76ede2e43e",
+          "required": false,
+          "type": "string",
+          "format": "textarea",
+          "label": "كود HTML",
+          "icon": "sicon-code",
+          "description": "الصق كود HTML (مع CSS وJavaScript إن أردت). يُعرض في إطار معزول فلا يؤثر على تصميم المتجر ولا يصل إلى بيانات الزوار.",
+          "value": "<style>\n.sg{max-width:900px;margin:0 auto;color:#0F172A}\n.sg p{color:#64748B;text-align:center;margin:0 0 20px;font-size:15px}\n.sg table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;font-size:15px}\n.sg th{background:#1E293B;color:#fff;padding:14px;font-weight:700}\n.sg td{padding:12px 14px;text-align:center;border-top:1px solid #EEF2F7}\n.sg tr:nth-child(even) td{background:#FAFAFA}\n.sg td:first-child{font-weight:800;color:#8A6D35}\n.sg .note{margin-top:14px;font-size:13px}\n@media(max-width:560px){.sg table{font-size:13px}.sg th,.sg td{padding:10px 6px}}\n</style>\n<div class=\"sg\">\n<p>قِس جسمك بشريط القياس وقارن القياسات بالجدول (بالسنتيمتر).</p>\n<table>\n<thead><tr><th>المقاس</th><th>الصدر</th><th>الخصر</th><th>الأرداف</th><th>الطول</th></tr></thead>\n<tbody>\n<tr><td>S</td><td>86 - 91</td><td>71 - 76</td><td>89 - 94</td><td>160 - 168</td></tr>\n<tr><td>M</td><td>96 - 101</td><td>81 - 86</td><td>99 - 104</td><td>168 - 175</td></tr>\n<tr><td>L</td><td>106 - 111</td><td>91 - 96</td><td>109 - 114</td><td>175 - 182</td></tr>\n<tr><td>XL</td><td>116 - 121</td><td>101 - 106</td><td>119 - 124</td><td>182 - 188</td></tr>\n</tbody>\n</table>\n<p class=\"note\">بين مقاسين؟ اختر المقاس الأكبر للقصّات الواسعة، والاستبدال مجاني خلال 14 يومًا.</p>\n</div>"
+        },
+        {
+          "id": "auto_height",
+          "key": "2e049bad-357b-5acb-8a44-37bf07c7e168",
+          "required": false,
+          "type": "boolean",
+          "format": "switch",
+          "label": "ارتفاع تلقائي حسب المحتوى",
+          "icon": "sicon-toggle-off",
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "height",
+          "key": "ae7a7405-7f04-5458-ad72-c4dd28dcc170",
+          "required": false,
+          "type": "number",
+          "format": "integer",
+          "label": "الارتفاع بالبكسل",
+          "icon": "sicon-pencil-ruler",
+          "description": "يُستخدم عند إيقاف الارتفاع التلقائي (من 80 إلى 4000).",
+          "value": 400,
+          "minimum": 80,
+          "maximum": 4000,
+          "conditions": [
+            {
+              "id": "auto_height",
+              "operation": "=",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "559c0ab8-8ed4-5252-9b36-b43fbbbb043b",
       "title": {
         "ar": "الأسئلة الشائعة",

@@ -136,3 +136,48 @@ describe('Nukhba promo banner', () => {
     expect(render(<NukhbaBanner data={{}} />).container.innerHTML).toBe('');
   });
 });
+
+describe('Nukhba custom HTML block', () => {
+  it('renders the HTML in a sandboxed frame without same-origin access', async () => {
+    const { NukhbaHtml } = await import('../../../app/components/home/nukhba');
+    const { container, getByText } = render(
+      <NukhbaHtml data={{ title: 'دليل المقاسات', html: '<table><tr><td>S</td></tr></table>' }} />
+    );
+    expect(getByText('دليل المقاسات')).toBeTruthy();
+    const frame = container.querySelector('iframe')!;
+    const sandbox = frame.getAttribute('sandbox')!;
+    expect(sandbox).toContain('allow-scripts');
+    expect(sandbox).not.toContain('allow-same-origin');
+    expect(frame.getAttribute('srcdoc')).toContain('<td>S</td>');
+  });
+
+  it('uses the fixed height when auto height is off, clamped to a safe range', async () => {
+    const { NukhbaHtml } = await import('../../../app/components/home/nukhba');
+    const fixed = render(<NukhbaHtml data={{ html: '<p>x</p>', auto_height: false, height: 250 }} />);
+    expect(fixed.container.querySelector('iframe')!.style.height).toBe('250px');
+    expect(fixed.container.querySelector('iframe')!.getAttribute('srcdoc')).not.toContain('nukhbaHtmlHeight');
+    const huge = render(<NukhbaHtml data={{ html: '<p>x</p>', auto_height: false, height: 99999 }} />);
+    expect(huge.container.querySelector('iframe')!.style.height).toBe('4000px');
+  });
+
+  it('grows to the height its own frame reports, and ignores other senders', async () => {
+    const { NukhbaHtml } = await import('../../../app/components/home/nukhba');
+    const { container } = render(<NukhbaHtml data={{ html: '<p>x</p>' }} />);
+    const frame = container.querySelector('iframe')!;
+    act(() => {
+      window.dispatchEvent(new MessageEvent('message', { data: { nukhbaHtmlHeight: 900 }, source: window }));
+    });
+    expect(frame.style.height).toBe('400px');
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', { data: { nukhbaHtmlHeight: 640 }, source: frame.contentWindow })
+      );
+    });
+    expect(frame.style.height).toBe('640px');
+  });
+
+  it('renders nothing when the HTML is empty', async () => {
+    const { NukhbaHtml } = await import('../../../app/components/home/nukhba');
+    expect(render(<NukhbaHtml data={{ html: '   ' }} />).container.innerHTML).toBe('');
+  });
+});

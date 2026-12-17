@@ -497,6 +497,18 @@
   }
 }
 
+/* Custom HTML block */
+.nukhba-html {
+  padding: 3rem 0;
+
+  &__frame {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+  }
+}
+
 /* FAQ */
 .nukhba-faq {
   padding: 4.5rem 0;
