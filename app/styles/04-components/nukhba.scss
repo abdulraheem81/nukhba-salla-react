@@ -406,6 +406,97 @@
   }
 }
 
+/* Promo banner */
+.nukhba-banner {
+  padding: 2rem 0;
+
+  &__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 2rem;
+    border-radius: var(--nukhba-radius-lg);
+    overflow: hidden;
+    min-height: 320px;
+
+    &--dark {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--nukhba-ink) 100%);
+      color: #fff;
+
+      .nukhba-banner__tag {
+        color: var(--nukhba-accent);
+      }
+
+      .nukhba-banner__text {
+        color: #cbd5e1;
+      }
+
+      .nukhba-banner__media {
+        background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--nukhba-accent) 22%, transparent), transparent 70%);
+      }
+    }
+
+    &--light {
+      background: color-mix(in srgb, var(--nukhba-accent) 12%, #fff);
+      border: 1px solid color-mix(in srgb, var(--nukhba-accent) 30%, transparent);
+
+      .nukhba-banner__tag {
+        color: var(--nukhba-accent-ink);
+      }
+
+      .nukhba-banner__title {
+        color: var(--color-primary);
+      }
+
+      .nukhba-banner__text {
+        color: var(--nukhba-ink-muted);
+      }
+    }
+  }
+
+  &__content {
+    padding: 2.5rem 3rem;
+  }
+
+  &__tag {
+    display: block;
+    font-weight: 700;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__title {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+
+  &__text {
+    max-width: 460px;
+    margin-bottom: 1.5rem;
+  }
+
+  &__media {
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__art {
+    width: 55%;
+    max-width: 260px;
+    height: auto;
+  }
+}
+
 /* FAQ */
 .nukhba-faq {
   padding: 4.5rem 0;
@@ -523,7 +614,8 @@
 /* Responsive */
 @media (max-width: 992px) {
   .nukhba-hero__grid,
-  .nukhba-story__grid {
+  .nukhba-story__grid,
+  .nukhba-banner__card {
     grid-template-columns: 1fr;
   }
 
@@ -538,6 +630,10 @@
 }
 
 @media (max-width: 576px) {
+  .nukhba-banner__content {
+    padding: 2rem 1.5rem;
+  }
+
   .nukhba-features__grid {
     grid-template-columns: 1fr;
   }

@@ -35,6 +35,7 @@ import {
   NukhbaCategories,
   NukhbaStory,
   NukhbaFaq,
+  NukhbaBanner,
 } from './components/home/nukhba';
 import { ProductListSkeleton } from './components/product/ProductListSkeleton';
 
@@ -89,6 +90,7 @@ registerHomeComponents({
   'nukhba-categories': NukhbaCategories,
   'nukhba-story': NukhbaStory,
   'nukhba-faq': NukhbaFaq,
+  'nukhba-banner': NukhbaBanner,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -101,6 +103,7 @@ registerHomeComponentConfig({
   'nukhba-categories': { className: 's-block s-block--full-bg s-block--nukhba' },
   'nukhba-story': { className: 's-block s-block--full-bg s-block--nukhba' },
   'nukhba-faq': { className: 's-block s-block--full-bg s-block--nukhba' },
+  'nukhba-banner': { className: 's-block s-block--full-bg s-block--nukhba' },
   'featured-products': featuredProductsConfig,
   'featured-products-special-offer': featuredProductsConfig,
   'featured-products-special-product': featuredProductsConfig,

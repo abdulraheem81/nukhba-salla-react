@@ -880,6 +880,147 @@
       ]
     },
     {
+      "key": "f638085e-75ec-5b2d-90ee-5ecbe52a39b3",
+      "title": {
+        "ar": "بانر ترويجي",
+        "en": "Promo banner"
+      },
+      "icon": "sicon-image",
+      "path": "home.nukhba-banner",
+      "is_default": true,
+      "fields": [
+        {
+          "id": "image",
+          "key": "7339e0aa-2f38-5de8-a610-3fef1e1a6bcb",
+          "type": "string",
+          "format": "image",
+          "label": "صورة البانر (اختياري)",
+          "icon": "sicon-image",
+          "value": null,
+          "required": false,
+          "description": "المقاس المناسب 1200×800 بكسل. بدون صورة يظهر رسم أزياء من الثيم."
+        },
+        {
+          "id": "tag",
+          "key": "2b96257c-9aae-52c8-9a25-5edc222c552c",
+          "type": "string",
+          "format": "text",
+          "label": "النص الصغير",
+          "icon": "sicon-format-text-alt",
+          "value": "وصل حديثًا",
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "7314349b-acb5-53fe-8f47-c273716fdda7",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "value": "تشكيلة المعاطف الشتوية",
+          "required": false
+        },
+        {
+          "id": "text",
+          "key": "048edd4c-af36-54f1-8edf-0f4f587ae48b",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف",
+          "icon": "sicon-format-text-alt",
+          "value": "معاطف صوف وجاكيتات مبطّنة بقصّات كلاسيكية تدفئك بأناقة طوال الموسم.",
+          "required": false
+        },
+        {
+          "id": "btn_text",
+          "key": "bfde1b2a-eb0c-5360-8a98-fb89efa8f90b",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "icon": "sicon-format-text-alt",
+          "value": "تسوق المعاطف",
+          "required": false
+        },
+        {
+          "id": "btn_url",
+          "key": "2b7691b0-a23b-5558-b414-ce897d67ac64",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الزر",
+          "icon": "sicon-link",
+          "value": "/products",
+          "required": false
+        },
+        {
+          "id": "art",
+          "key": "9cd9b200-ab44-53be-b033-6784bbbcc5cd",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "الرسم عند عدم وجود صورة",
+          "source": "Manual",
+          "required": false,
+          "options": [
+            {
+              "label": "معطف",
+              "value": "coat",
+              "key": "nukhba-banner-art-coat"
+            },
+            {
+              "label": "فستان",
+              "value": "dress",
+              "key": "nukhba-banner-art-dress"
+            },
+            {
+              "label": "ملابس أطفال",
+              "value": "kids",
+              "key": "nukhba-banner-art-kids"
+            },
+            {
+              "label": "حقيبة",
+              "value": "bag",
+              "key": "nukhba-banner-art-bag"
+            }
+          ],
+          "selected": [
+            {
+              "label": "معطف",
+              "value": "coat",
+              "key": "nukhba-banner-art-coat"
+            }
+          ]
+        },
+        {
+          "id": "tone",
+          "key": "2a810c20-9b20-5a59-b22c-b997249a716e",
+          "type": "items",
+          "format": "dropdown-list",
+          "icon": "sicon-layout-01",
+          "label": "لون البانر",
+          "source": "Manual",
+          "required": false,
+          "options": [
+            {
+              "label": "داكن",
+              "value": "dark",
+              "key": "nukhba-banner-tone-dark"
+            },
+            {
+              "label": "فاتح",
+              "value": "light",
+              "key": "nukhba-banner-tone-light"
+            }
+          ],
+          "selected": [
+            {
+              "label": "داكن",
+              "value": "dark",
+              "key": "nukhba-banner-tone-dark"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
       "title": {
         "en": "Enhances Animated Images",

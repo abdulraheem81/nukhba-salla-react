@@ -114,3 +114,25 @@ describe('Nukhba layout pieces', () => {
     expect(render(<NukhbaThemeVars />).container.textContent).toContain('--nukhba-accent:#C8A96A');
   });
 });
+
+describe('Nukhba promo banner', () => {
+  it('shows built-in artwork when there is no image, and the chosen tone', async () => {
+    const { NukhbaBanner } = await import('../../../app/components/home/nukhba');
+    const { container, getByText } = render(
+      <NukhbaBanner
+        data={{ title: 'المعاطف', btn_text: 'تسوق', btn_url: '/products', art: [{ value: 'dress' }], tone: 'light' }}
+      />
+    );
+    expect(getByText('المعاطف').tagName).toBe('H2');
+    expect(container.querySelector('.nukhba-banner__card--light')).not.toBeNull();
+    expect(container.querySelector('svg.nukhba-banner__art')).not.toBeNull();
+  });
+
+  it('falls back to dark tone and coat art for unknown values; renders nothing when empty', async () => {
+    const { NukhbaBanner } = await import('../../../app/components/home/nukhba');
+    const { container } = render(<NukhbaBanner data={{ title: 'x', tone: 'neon', art: 'rocket' }} />);
+    expect(container.querySelector('.nukhba-banner__card--dark')).not.toBeNull();
+    expect(container.querySelectorAll('svg.nukhba-banner__art path')).toHaveLength(4);
+    expect(render(<NukhbaBanner data={{}} />).container.innerHTML).toBe('');
+  });
+});
