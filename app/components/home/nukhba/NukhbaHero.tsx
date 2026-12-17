@@ -14,6 +14,7 @@ export interface NukhbaHeroProps {
     show_countdown?: boolean;
     countdown_label?: string;
     sale_end?: string;
+    countdown_note?: string;
     [key: string]: unknown;
   };
 }
@@ -50,6 +51,9 @@ export const NukhbaHero = memo(function NukhbaHero({ data }: NukhbaHeroProps) {
                 <span className="nukhba-hero__flash-label">{data.countdown_label}</span>
               )}
               <Countdown end={data.sale_end as string} />
+              {data.countdown_note && (
+                <p className="nukhba-hero__flash-note">{data.countdown_note}</p>
+              )}
             </div>
           </div>
         )}

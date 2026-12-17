@@ -49,6 +49,13 @@ describe('Nukhba home blocks', () => {
     vi.useRealTimers();
   });
 
+  it('hero shows the optional note under the countdown', () => {
+    const { container } = render(
+      <NukhbaHero data={{ title: 'x', sale_end: '2026-12-31T23:59:59', countdown_note: 'خصم حتى 40%' }} />
+    );
+    expect(container.querySelector('.nukhba-hero__flash-note')?.textContent).toBe('خصم حتى 40%');
+  });
+
   it('hero hides the countdown when switched off or the date is invalid', () => {
     const off = render(<NukhbaHero data={{ title: 'x', show_countdown: false, sale_end: '2026-12-31' }} />);
     expect(off.container.querySelector('.nukhba-countdown')).toBeNull();

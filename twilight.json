@@ -554,7 +554,7 @@
           "format": "text",
           "label": "النص الصغير أعلى العنوان",
           "icon": "sicon-format-text-alt",
-          "value": "تشكيلة 2026 الحصرية",
+          "value": "تشكيلة شتاء 2026 الحصرية",
           "required": false
         },
         {
@@ -574,7 +574,7 @@
           "format": "textarea",
           "label": "الوصف المختصر",
           "icon": "sicon-format-text-alt",
-          "value": "اكتشف مجموعتنا المختارة بعناية لتمنحك تجربة تسوق استثنائية وجودة لا تضاهى.",
+          "value": "أزياء رجالية ونسائية مختارة بعناية، بخامات فاخرة وقصّات عصرية تمنحك حضورًا لا يُنسى.",
           "required": false
         },
         {
@@ -635,7 +635,7 @@
           "format": "text",
           "label": "عنوان العدّاد",
           "icon": "sicon-format-text-alt",
-          "value": "ينتهي العرض خلال",
+          "value": "ينتهي عرض الشتاء خلال",
           "required": false
         },
         {
@@ -648,6 +648,16 @@
           "value": "2026-12-31T23:59:59",
           "required": false,
           "description": "بالصيغة YYYY-MM-DDTHH:MM:SS مثل 2026-12-31T23:59:59"
+        },
+        {
+          "id": "countdown_note",
+          "key": "b25b5c47-d480-57e3-afed-f1d5451dc742",
+          "type": "string",
+          "format": "text",
+          "label": "سطر تحت العدّاد (اختياري)",
+          "icon": "sicon-format-text-alt",
+          "value": "خصم حتى 40% على المعاطف والجاكيتات",
+          "required": false
         }
       ]
     },
@@ -707,23 +717,23 @@
           "value": [
             {
               "items.icon": "✦",
-              "items.title": "جودة مضمونة",
-              "items.text": "منتجات أصلية 100% مفحوصة بعناية"
+              "items.title": "خامات فاخرة",
+              "items.text": "قطن مصري وصوف وحرير طبيعي"
             },
             {
               "items.icon": "⚡",
               "items.title": "شحن سريع ومجاني",
-              "items.text": "توصيل لجميع المناطق خلال 24-48 ساعة"
+              "items.text": "للطلبات فوق 299 ريال"
             },
             {
               "items.icon": "🛡",
               "items.title": "دفع آمن ومتعدد",
-              "items.text": "مدى، Apple Pay، تمارا، وتابّي"
+              "items.text": "مدى، Apple Pay، تمارا، وتابي"
             },
             {
               "items.icon": "↺",
-              "items.title": "استرجاع مرن",
-              "items.text": "إمكانية الاستبدال خلال 14 يوماً"
+              "items.title": "استبدال مجاني",
+              "items.text": "خلال 14 يومًا من الاستلام"
             }
           ]
         }
@@ -746,7 +756,7 @@
           "format": "text",
           "label": "النص الصغير",
           "icon": "sicon-format-text-alt",
-          "value": "تصفح حسب الفئة",
+          "value": "تسوق حسب الفئة",
           "required": false
         },
         {
@@ -844,25 +854,25 @@
           ],
           "value": [
             {
-              "items.title": "الساعات الفاخرة",
-              "items.text": "تشكيلة كلاسيكية وعصرية",
+              "items.title": "أزياء رجالية",
+              "items.text": "قمصان ومعاطف وبدلات",
               "items.badge": "جديد",
               "items.url": "/products"
             },
             {
-              "items.title": "العطور الشرقية",
-              "items.text": "ثبات وفوحان استثنائي",
-              "items.badge": "الأكثر مبيعاً",
+              "items.title": "أزياء نسائية",
+              "items.text": "فساتين وعبايات راقية",
+              "items.badge": "الأكثر مبيعًا",
               "items.url": "/products"
             },
             {
-              "items.title": "الإكسسوارات",
-              "items.text": "تفاصيل تكمل أناقتك",
+              "items.title": "ملابس الأطفال",
+              "items.text": "راحة وألوان مبهجة",
               "items.url": "/products"
             },
             {
-              "items.title": "باقات الهدايا",
-              "items.text": "تغليف فاخر لكل المناسبات",
+              "items.title": "أحذية وإكسسوارات",
+              "items.text": "تفاصيل تكمل إطلالتك",
               "items.url": "/products"
             }
           ]
@@ -2552,7 +2562,7 @@
           "format": "text",
           "label": "النص الصغير",
           "icon": "sicon-format-text-alt",
-          "value": "لماذا متجر النخبة؟",
+          "value": "لماذا نخبة للأزياء؟",
           "required": false
         },
         {
@@ -2572,7 +2582,7 @@
           "format": "textarea",
           "label": "النص",
           "icon": "sicon-format-text-alt",
-          "value": "نحرص على انتقاء كل منتج بمعايير جودة صارمة، مع تغليف فاخر جاهز للإهداء وخدمة عملاء مخصصة لمساعدتك في كل خطوة.",
+          "value": "ننتقي كل قطعة بمعايير جودة صارمة، مع تغليف فاخر جاهز للإهداء وخدمة عملاء تساعدك في اختيار المقاس المناسب.",
           "required": false
         },
         {
@@ -2639,7 +2649,7 @@
             },
             {
               "stats.value": "24 ساعة",
-              "stats.label": "تجهيز وشحن سريع"
+              "stats.label": "تجهيز الطلب"
             }
           ]
         }
@@ -2677,19 +2687,19 @@
               "items.name": "سارة العتيبي",
               "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_female.png",
               "items.stars": 5,
-              "items.text": "تجربة تسوق رائعة جداً، التغليف فاخر والتوصيل كان أسرع مما توقعت. أنصح بالتعامل معهم بشدة."
+              "items.text": "جودة القماش ممتازة والمقاس طلع مضبوط تمامًا حسب الجدول. التغليف فاخر جدًا."
             },
             {
               "items.name": "خالد الدوسري",
               "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
               "items.stars": 5,
-              "items.text": "الجودة تفوق السعر بمراحل، وخدمة العملاء متجاوبة جداً وسريعة في الرد."
+              "items.text": "المعطف أجمل من الصور، والتوصيل وصلني في يومين فقط. أنصح فيهم بقوة."
             },
             {
               "items.name": "نورة القحطاني",
               "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_female.png",
               "items.stars": 5,
-              "items.text": "أفضل متجر تعاملت معه في سلة من ناحية الترتيب وسهولة الطلب والوضوح."
+              "items.text": "استبدلت المقاس بدون أي تعقيد وخدمة العملاء سريعة ومتعاونة."
             }
           ],
           "fields": [
@@ -2821,16 +2831,16 @@
           ],
           "value": [
             {
+              "items.question": "كيف أختار المقاس المناسب؟",
+              "items.answer": "في كل صفحة منتج جدول مقاسات مفصّل بالسنتيمتر، ويمكنك مراسلتنا وسنساعدك في اختيار المقاس الأنسب لك."
+            },
+            {
+              "items.question": "هل يمكنني استبدال القطعة إذا لم يناسبني المقاس؟",
+              "items.answer": "نعم، الاستبدال مجاني خلال 14 يومًا من الاستلام بشرط أن تكون القطعة بحالتها الأصلية مع البطاقات."
+            },
+            {
               "items.question": "كم تستغرق مدة الشحن والتوصيل؟",
-              "items.answer": "يتم تجهيز الطلبات خلال 24 ساعة، ويستغرق التوصيل داخل المدن الرئيسية من 1 إلى 3 أيام عمل، ولباقي المناطق من 3 إلى 5 أيام عمل."
-            },
-            {
-              "items.question": "هل جميع المنتجات أصلية ومضمونة؟",
-              "items.answer": "نعم، نضمن لك أن جميع منتجاتنا أصلية 100% وتخضع لفحص الجودة قبل الشحن مع ضمان استبدال واسترجاع مرن."
-            },
-            {
-              "items.question": "ما هي طرق الدفع المتاحة في المتجر؟",
-              "items.answer": "نوفر الدفع عبر مدى، البطاقات الائتمانية (Visa / Mastercard)، Apple Pay، بالإضافة إلى خيارات التقسيط عبر تمارا وتابّي."
+              "items.answer": "نجهّز الطلب خلال 24 ساعة، والتوصيل داخل المدن الرئيسية من 1 إلى 3 أيام عمل، ولباقي المناطق من 3 إلى 5 أيام."
             }
           ]
         }

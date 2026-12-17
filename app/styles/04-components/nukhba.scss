@@ -5,6 +5,8 @@
 
 :root {
   --nukhba-accent: #c8a96a;
+  /* Darker gold for small text on light backgrounds (keeps 4.5:1 contrast). */
+  --nukhba-accent-ink: color-mix(in srgb, var(--nukhba-accent) 69%, #000);
   --nukhba-ink: #0f172a;
   --nukhba-ink-muted: #64748b;
   --nukhba-surface: #fafafa;
@@ -121,7 +123,7 @@
 }
 
 .nukhba-section-tag {
-  color: var(--nukhba-accent);
+  color: var(--nukhba-accent-ink);
   font-weight: 700;
   font-size: 0.85rem;
 }
@@ -139,7 +141,7 @@
   white-space: nowrap;
 
   &:hover {
-    color: var(--nukhba-accent);
+    color: var(--nukhba-accent-ink);
   }
 }
 
@@ -163,7 +165,7 @@
 
   &__eyebrow {
     display: inline-block;
-    color: var(--nukhba-accent);
+    color: var(--nukhba-accent-ink);
     font-weight: 700;
     font-size: 0.875rem;
     margin-bottom: 0.75rem;
@@ -193,6 +195,12 @@
 
   &__visual {
     animation: nukhba-fade-in 1s ease 0.2s both;
+  }
+
+  &__flash-note {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--nukhba-ink-muted);
   }
 
   &__flash-label {
@@ -263,8 +271,8 @@
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: color-mix(in srgb, var(--nukhba-accent) 14%, transparent);
-    color: var(--nukhba-accent);
+    background: color-mix(in srgb, var(--nukhba-accent) 16%, transparent);
+    color: var(--nukhba-accent-ink);
     display: grid;
     place-items: center;
     font-size: 1.25rem;
@@ -341,6 +349,10 @@
 }
 
 /* Brand story */
+.nukhba-story .nukhba-section-tag {
+  color: var(--nukhba-accent);
+}
+
 .nukhba-story {
   padding: 4.5rem 0;
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--nukhba-ink) 100%);
@@ -437,7 +449,7 @@
 
   &__icon {
     font-size: 1.35rem;
-    color: var(--nukhba-accent);
+    color: var(--nukhba-accent-ink);
     transition: transform 0.25s ease;
 
     .is-open & {
