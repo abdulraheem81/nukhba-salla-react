@@ -1,0 +1,2840 @@
+{
+  "type": "react",
+  "name": {
+    "ar": "نخبة سلة - ثيم احترافي",
+    "en": "Nukhba Salla - Pro Theme"
+  },
+  "version": "1.0.0",
+  "author": "Abdulraheem Al-Malmi",
+  "author_email": "rheem.ai.24@gmail.com",
+  "description": {
+    "ar": "ثيم احترافي متكامل لمتاجر سلة يتميز بتصميم عصري فاخر، تأثيرات حركية ناعمة، شريط إعلانات تفاعلي، عدّاد عروض، وبطاقات منتجات فاخرة.",
+    "en": "A professional Salla theme with a modern luxury design, smooth animations, interactive announcement bar, flash-sale countdown, and premium product cards."
+  },
+  "repository": "https://github.com/abdulraheem81/nukhba-salla-react",
+  "support_url": "https://salla.dev",
+  "features": [
+    "mega-menu",
+    "fonts",
+    "color",
+    "breadcrumb",
+    "unite-cards-height",
+    "component-fixed-banner",
+    "component-fixed-products",
+    "component-products-slider",
+    "component-photos-slider",
+    "component-parallax-background",
+    "component-testimonials",
+    "component-square-photos",
+    "component-store-features",
+    "component-youtube",
+    "menu-images",
+    "filters"
+  ],
+  "groups": [
+    {
+      "id": "header",
+      "icon": "sicon-add_row_before",
+      "type": "header",
+      "label": "Header"
+    },
+    {
+      "id": "footer",
+      "icon": "sicon-add_row_after",
+      "type": "footer",
+      "label": "Footer"
+    }
+  ],
+  "settings": [
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-nukhba-title",
+      "value": "هوية نخبة"
+    },
+    {
+      "id": "accent_color",
+      "key": "53e8dc75-a6ce-5496-96cc-734049b65da0",
+      "type": "string",
+      "format": "color",
+      "label": "اللون الثانوي (الذهبي/التمييز)",
+      "icon": "sicon-paint-roller",
+      "value": "#C8A96A",
+      "required": false,
+      "description": "يستخدم في الشارات والأزرار الذهبية والعدّاد. اللون الأساسي يؤخذ من لون المتجر في لوحة سلة."
+    },
+    {
+      "id": "announcement_active",
+      "key": "f63034dd-340e-5296-87d5-134125d14e9e",
+      "type": "boolean",
+      "format": "switch",
+      "label": "تفعيل شريط الإعلانات العلوي",
+      "icon": "sicon-toggle-off",
+      "value": true,
+      "selected": true,
+      "required": false
+    },
+    {
+      "id": "announcement_text",
+      "key": "8c016f2d-9887-5a62-a40d-2caf134f9fa8",
+      "type": "string",
+      "format": "text",
+      "label": "نص شريط الإعلانات",
+      "icon": "sicon-format-text-alt",
+      "value": "شحن مجاني للطلبات فوق 299 ريال | استخدم كود: PRO15 لخصم 15%",
+      "required": false
+    },
+    {
+      "id": "announcement_badge",
+      "key": "57ff58e2-1c22-5dd2-a217-430d393fcbe8",
+      "type": "string",
+      "format": "text",
+      "label": "شارة شريط الإعلانات",
+      "icon": "sicon-format-text-alt",
+      "value": "جديد",
+      "required": false
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "static-nukhba-line"
+    },
+    {
+      "id": "product_card_layout",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "شكل بطاقة المنتج",
+      "description": "يطبَّق على بطاقات المنتجات في عناصر الصفحة الرئيسية، وهو العرض الافتراضي في صفحات قوائم المنتجات (يستطيع الزائر تغييره).",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "عمودي",
+          "value": "vertical",
+          "key": "product-card-layout-vertical"
+        }
+      ],
+      "options": [
+        {
+          "label": "عمودي",
+          "value": "vertical",
+          "key": "product-card-layout-vertical"
+        },
+        {
+          "label": "أفقي",
+          "value": "horizontal",
+          "key": "product-card-layout-horizontal"
+        }
+      ]
+    },
+    {
+      "id": "product_card_img_ratio",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-image",
+      "label": "شكل صورة بطاقة المنتج",
+      "description": "يطبَّق على بطاقات المنتجات العمودية. عند اختيار «حسب شكل الصورة» يأخذ إطار الصورة شكل الصورة الأصلي، وتتساوى بطاقات الصف الواحد مع أطولها فتُقص الصور الأقصر منها.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "حسب شكل الصورة",
+          "value": "auto",
+          "key": "product-card-img-ratio-auto"
+        }
+      ],
+      "options": [
+        {
+          "label": "حسب شكل الصورة",
+          "value": "auto",
+          "key": "product-card-img-ratio-auto"
+        },
+        {
+          "label": "مربعة (1:1)",
+          "value": "square",
+          "key": "product-card-img-ratio-square"
+        },
+        {
+          "label": "مستطيلة أفقية (4:3)",
+          "value": "landscape",
+          "key": "product-card-img-ratio-landscape"
+        },
+        {
+          "label": "طولية (3:4)",
+          "value": "portrait",
+          "key": "product-card-img-ratio-portrait"
+        }
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-line0",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label2",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات رأس الصفحة</h6></div>",
+      "variant": "h6",
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_layout",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-layout-01",
+      "label": "تخطيط رأس الصفحة",
+      "description": "الافتراضي: شريط علوي (روابط + اللغة والعملة والفروع) وقائمة رئيسية أفقية. المبسّط: لوجو في المنتصف وزر قائمة منسدلة.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "المبسّط (Lite)",
+          "value": "lite",
+          "key": "header-layout-lite"
+        }
+      ],
+      "options": [
+        {
+          "label": "المبسّط (Lite)",
+          "value": "lite",
+          "key": "header-layout-lite"
+        },
+        {
+          "label": "الافتراضي (Default)",
+          "value": "default",
+          "key": "header-layout-default"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض القائمة الرئيسية في سطر واحد مع قائمة «المزيد»",
+      "description": "الروابط التي لا تتسع في السطر تنتقل إلى قائمة منسدلة باسم «المزيد» في آخر القائمة. عند الإيقاف تمتد القائمة على أكثر من سطر.",
+      "id": "enable_more_menu",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "default"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض معلومات المتجر أسفل الشريط الرئيسي",
+      "description": "اسم المتجر ووصفه وروابط التواصل الاجتماعي وبيانات التواصل أسفل اللوجو (في رأس الصفحة المبسّط فقط)",
+      "id": "header_show_store_info",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "lite"
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض معلومات المتجر في الصفحة الرئيسية فقط",
+      "description": "عند إلغاء التفعيل تظهر معلومات المتجر في جميع الصفحات",
+      "id": "header_store_info_home_only",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "conditions": [
+        {
+          "id": "header_layout",
+          "operation": "=",
+          "value": "lite"
+        },
+        {
+          "id": "header_show_store_info",
+          "operation": "=",
+          "value": true
+        }
+      ],
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "id": "header_is_sticky",
+      "label": "تثبت القائمة الرئيسية أعلى الصفحة عند التمرير لأسفل",
+      "description": "يُنصح بالغاء تفعيلها في حالة وجود عناصر كثيرة في القائمة المنسدلة",
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "شريط علوي داكن",
+      "description": null,
+      "id": "topnav_is_dark",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": false,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض روابط الصفحات الهامة في الشريط العلوي",
+      "description": "مثل صفحة الهبوط ، المدونة ،الصفحات التعريفية",
+      "id": "important_links",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true,
+      "groups": [
+        "header"
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-line1",
+      "format": "line"
+    },
+    {
+      "id": "squar_photo_bg_image_size",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "طريقة عرض الصور في قسم قائمة عناصر ",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-list",
+      "selected": [
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
+        }
+      ],
+      "options": [
+        {
+          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "value": "cover",
+          "key": "e9c8ea8f-c5c6-234e-935-3bce269afde4"
+        },
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-654b-b978-b2807935ced9"
+        }
+      ],
+      "source": "Manual",
+      "required": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "وضع عمودي للمنتجات في مربع المنتجات الثابتة في الصفحة الرئيسية",
+      "description": null,
+      "id": "vertical_fixed_products",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false
+    },
+    {
+      "type": "boolean",
+      "id": "is_more_button_enabled",
+      "label": "عرض (زر الكل) في الصفحة الرئيسية",
+      "format": "switch"
+    },
+    {
+      "type": "static",
+      "id": "static-line3",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label4",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات أسفل الصفحة</h6></div>",
+      "variant": "h6",
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "الوضع الداكن",
+      "description": null,
+      "id": "footer_is_dark",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": false,
+      "groups": [
+        "footer"
+      ]
+    },
+    {
+      "type": "static",
+      "id": "static-line5",
+      "format": "line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-label6",
+      "value": "<div class='rounded-lg' style='background-color: #21636d; display: flex; justify-content: center; align-items: center;padding: 15px;margin-bottom: 20px !important; flex-direction: column;gap: 15px;'><h6 style='color: #ffffff;font-size: 15px; font-weight: bold;'> خيارات صفحة المنتج</h6></div>",
+      "variant": "h6"
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار مسار التنقل في صفحة المنتج",
+      "description": null,
+      "id": "product_show_breadcrumbs",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار مسار التنقل في صفحة قائمة المنتجات",
+      "description": null,
+      "id": "product_index_show_breadcrumbs",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تفعيل إشعار الإضافة للسلة المحسن",
+      "description": null,
+      "id": "enable_add_product_toast",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "إظهار زر \"أعلمني عند التوفر\" في بطاقة المنتج",
+      "description": "يظهر زر إشعار التوفر في بطاقات المنتجات التي نفذت كميتها",
+      "id": "notify_when_available_in_card",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تثبيت زر الإضافة والكمية أسفل شاشة الجوال",
+      "description": null,
+      "id": "sticky_add_to_cart",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "عرض خيارات المنتج في لوحة قابلة للطي",
+      "description": "تظهر الخيارات ملخّصة في صف واحد ويفتحها الزائر عند الحاجة، في صفحة المنتج والسلة. عند الإيقاف تظهر الخيارات كاملة مباشرة. ملاحظة: المنتجات التي لها خياران أو أقل تعرض خياراتها كاملة دائمًا، حتى عند تفعيل هذا الخيار.",
+      "id": "product_options_collapsible",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "اظهار الوسوم",
+      "description": null,
+      "id": "show_tags",
+      "format": "switch",
+      "required": false,
+      "value": true,
+      "selected": true
+    },
+    {
+      "id": "slider_background_size",
+      "type": "items",
+      "format": "dropdown-list",
+      "label": "طريقة عرض الصور في سليدر صور المنتج",
+      "description": null,
+      "labelHTML": null,
+      "icon": "sicon-list",
+      "selected": [
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-433b-b141-b2807935ced9"
+        }
+      ],
+      "options": [
+        {
+          "label": "تغطية الصورة كامل المساحة مع المحافظة على أبعاد الصورة (Cover)",
+          "value": "cover",
+          "key": "e9c8ea8f-c5c6-438e-9d45-3bce269afde4"
+        },
+        {
+          "label": "اظهار الصورة كاملةً في المنتصف (Contain)",
+          "value": "contain",
+          "key": "f4adec13-6e4c-433b-b141-b2807935ced9"
+        }
+      ],
+      "source": "Manual",
+      "required": true
+    },
+    {
+      "type": "boolean",
+      "icon": "sicon-toggle-off",
+      "label": "تكبير الصور في سليدر صور المنتج",
+      "description": "هذه الخاصية تمكنك من تكبير الصورة لتسهل رؤية المزيد من التفاصيل بها",
+      "id": "imageZoom",
+      "format": "switch",
+      "required": false,
+      "value": false,
+      "selected": false
+    }
+  ],
+  "components": [
+    {
+      "key": "79f0c5c5-d432-5730-82a7-18c2e7ffb3e7",
+      "title": {
+        "ar": "واجهة نخبة مع عدّاد العروض",
+        "en": "Nukhba hero with countdown"
+      },
+      "icon": "sicon-image",
+      "path": "home.nukhba-hero",
+      "is_default": true,
+      "fields": [
+        {
+          "id": "eyebrow",
+          "key": "e174bd9e-937f-582e-ad9a-22f282f429ab",
+          "type": "string",
+          "format": "text",
+          "label": "النص الصغير أعلى العنوان",
+          "icon": "sicon-format-text-alt",
+          "value": "تشكيلة 2026 الحصرية",
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "1caf72ca-816c-51f2-92ee-16f3aa76f726",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان الرئيسي",
+          "icon": "sicon-format-text-alt",
+          "value": "أناقة التفاصيل.. تصنع الفرق",
+          "required": true
+        },
+        {
+          "id": "subtitle",
+          "key": "cf84d913-8a62-5a7b-a187-bc689da4aaef",
+          "type": "string",
+          "format": "textarea",
+          "label": "الوصف المختصر",
+          "icon": "sicon-format-text-alt",
+          "value": "اكتشف مجموعتنا المختارة بعناية لتمنحك تجربة تسوق استثنائية وجودة لا تضاهى.",
+          "required": false
+        },
+        {
+          "id": "primary_btn_text",
+          "key": "1f5a5865-6ab5-59ea-89bd-4fcbb9955ce6",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر الأساسي",
+          "icon": "sicon-format-text-alt",
+          "value": "تسوق الآن",
+          "required": false
+        },
+        {
+          "id": "primary_btn_url",
+          "key": "d628807f-d288-57b7-8ce7-60e0096bea00",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الزر الأساسي",
+          "icon": "sicon-link",
+          "value": "/products",
+          "required": false
+        },
+        {
+          "id": "secondary_btn_text",
+          "key": "922f0d4f-ed3f-5757-a612-afb1b47d063c",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر الثانوي",
+          "icon": "sicon-format-text-alt",
+          "value": "استكشف العروض",
+          "required": false
+        },
+        {
+          "id": "secondary_btn_url",
+          "key": "5786ce47-0308-5bfe-9172-ed005e7b28d2",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الزر الثانوي",
+          "icon": "sicon-link",
+          "value": "/offers",
+          "required": false
+        },
+        {
+          "id": "show_countdown",
+          "key": "e70a5657-86ec-5baf-b997-0a57d484846a",
+          "type": "boolean",
+          "format": "switch",
+          "label": "إظهار عدّاد العروض",
+          "icon": "sicon-toggle-off",
+          "value": true,
+          "selected": true,
+          "required": false
+        },
+        {
+          "id": "countdown_label",
+          "key": "264feba6-aa9e-5b4a-af6a-029192e4d9df",
+          "type": "string",
+          "format": "text",
+          "label": "عنوان العدّاد",
+          "icon": "sicon-format-text-alt",
+          "value": "ينتهي العرض خلال",
+          "required": false
+        },
+        {
+          "id": "sale_end",
+          "key": "5d488887-b42e-5add-b24f-866cc727d8ec",
+          "type": "string",
+          "format": "text",
+          "label": "تاريخ انتهاء العرض",
+          "icon": "sicon-calendar",
+          "value": "2026-12-31T23:59:59",
+          "required": false,
+          "description": "بالصيغة YYYY-MM-DDTHH:MM:SS مثل 2026-12-31T23:59:59"
+        }
+      ]
+    },
+    {
+      "key": "abe80c63-02c6-53a4-b0ac-38caafbae38c",
+      "title": {
+        "ar": "شريط المزايا",
+        "en": "Value strip"
+      },
+      "icon": "sicon-award-ribbon",
+      "path": "home.nukhba-features",
+      "is_default": true,
+      "fields": [
+        {
+          "id": "items",
+          "key": "b0d48787-e894-58d9-b710-b5a85e4f067d",
+          "type": "collection",
+          "format": "collection",
+          "label": "المزايا",
+          "item_label": "ميزة",
+          "icon": "sicon-list-add",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "fields": [
+            {
+              "id": "items.icon",
+              "key": "b3a536c5-082a-549a-ab9a-d93c8d38d61a",
+              "type": "string",
+              "format": "text",
+              "label": "أيقونة (رمز أو إيموجي)",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": false
+            },
+            {
+              "id": "items.title",
+              "key": "13ee3686-608c-563a-a506-6c9f39425d9b",
+              "type": "string",
+              "format": "text",
+              "label": "العنوان",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": true
+            },
+            {
+              "id": "items.text",
+              "key": "c1c6534e-0a75-52e1-8d60-c183dd131321",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": false
+            }
+          ],
+          "value": [
+            {
+              "items.icon": "✦",
+              "items.title": "جودة مضمونة",
+              "items.text": "منتجات أصلية 100% مفحوصة بعناية"
+            },
+            {
+              "items.icon": "⚡",
+              "items.title": "شحن سريع ومجاني",
+              "items.text": "توصيل لجميع المناطق خلال 24-48 ساعة"
+            },
+            {
+              "items.icon": "🛡",
+              "items.title": "دفع آمن ومتعدد",
+              "items.text": "مدى، Apple Pay، تمارا، وتابّي"
+            },
+            {
+              "items.icon": "↺",
+              "items.title": "استرجاع مرن",
+              "items.text": "إمكانية الاستبدال خلال 14 يوماً"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "a2f818e1-1e28-5d58-ab77-6b923cae8988",
+      "title": {
+        "ar": "التصنيفات المميزة",
+        "en": "Featured categories"
+      },
+      "icon": "sicon-grid",
+      "path": "home.nukhba-categories",
+      "is_default": true,
+      "fields": [
+        {
+          "id": "tag",
+          "key": "71a3280f-ed04-5536-bbf4-250f0ef9c42e",
+          "type": "string",
+          "format": "text",
+          "label": "النص الصغير",
+          "icon": "sicon-format-text-alt",
+          "value": "تصفح حسب الفئة",
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "1caf72ca-816c-51f2-92ee-16f3aa76f726",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "value": "التصنيفات المميزة",
+          "required": false
+        },
+        {
+          "id": "link_text",
+          "key": "f13d1631-f7d4-57a0-bad1-296f528de7f9",
+          "type": "string",
+          "format": "text",
+          "label": "نص رابط الكل",
+          "icon": "sicon-format-text-alt",
+          "value": "جميع التصنيفات ←",
+          "required": false
+        },
+        {
+          "id": "link_url",
+          "key": "641f3c24-fed5-52ff-b144-de721370c8b9",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الكل",
+          "icon": "sicon-link",
+          "value": "/categories",
+          "required": false
+        },
+        {
+          "id": "items",
+          "key": "b0d48787-e894-58d9-b710-b5a85e4f067d",
+          "type": "collection",
+          "format": "collection",
+          "label": "التصنيفات",
+          "item_label": "تصنيف",
+          "icon": "sicon-list-add",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 8,
+          "fields": [
+            {
+              "id": "items.title",
+              "key": "13ee3686-608c-563a-a506-6c9f39425d9b",
+              "type": "string",
+              "format": "text",
+              "label": "اسم التصنيف",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": true
+            },
+            {
+              "id": "items.text",
+              "key": "c1c6534e-0a75-52e1-8d60-c183dd131321",
+              "type": "string",
+              "format": "text",
+              "label": "وصف قصير",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": false
+            },
+            {
+              "id": "items.badge",
+              "key": "d96d9f57-5839-5303-bb0d-4ff54659c0d3",
+              "type": "string",
+              "format": "text",
+              "label": "شارة (اختياري)",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": false
+            },
+            {
+              "id": "items.url",
+              "key": "562caff7-2940-510b-9e21-c8fc27bab9d0",
+              "type": "string",
+              "format": "url",
+              "label": "الرابط",
+              "icon": "sicon-link",
+              "value": null,
+              "required": false
+            },
+            {
+              "id": "items.image",
+              "key": "6e6d8b7f-847f-53ea-aec3-6d9428f4e739",
+              "type": "string",
+              "format": "image",
+              "label": "صورة خلفية (اختياري)",
+              "icon": "sicon-image",
+              "value": null,
+              "required": false
+            }
+          ],
+          "value": [
+            {
+              "items.title": "الساعات الفاخرة",
+              "items.text": "تشكيلة كلاسيكية وعصرية",
+              "items.badge": "جديد",
+              "items.url": "/products"
+            },
+            {
+              "items.title": "العطور الشرقية",
+              "items.text": "ثبات وفوحان استثنائي",
+              "items.badge": "الأكثر مبيعاً",
+              "items.url": "/products"
+            },
+            {
+              "items.title": "الإكسسوارات",
+              "items.text": "تفاصيل تكمل أناقتك",
+              "items.url": "/products"
+            },
+            {
+              "items.title": "باقات الهدايا",
+              "items.text": "تغليف فاخر لكل المناسبات",
+              "items.url": "/products"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
+      "title": {
+        "en": "Enhances Animated Images",
+        "ar": " صور متحركة (محسنة)"
+      },
+      "icon": "sicon-image-carousel",
+      "path": "home.enhanced-slider",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-desc",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/images-slider-enhancement.png?v=1.1'></div>"
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "enhance-slider-note",
+          "value": "<div >هذا العنصر غير مناسب لعرض البنرات، يمكنك استخدام عنصر <strong>صور متحركة</strong> بدلاً منه لتظهر صورة البنر بشكل كامل</div>"
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-layout-grid",
+          "label": "عرض داخل حاوية",
+          "description": "يعرض المعرض بعرض محتوى الصفحة مع زوايا دائرية، بدلاً من امتداده على كامل عرض الشاشة.",
+          "id": "in_container",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-play",
+          "label": "التنقل التلقائي بين الصور",
+          "description": "ينتقل المعرض إلى الصورة التالية تلقائياً كل بضع ثوانٍ. عند إيقافه يتنقل الزائر بالأسهم أو بالسحب.",
+          "id": "auto_play",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "slides",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 10,
+          "label": null,
+          "item_label": "صورة",
+          "value": [
+            {
+              "slides.image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
+              "slides.title": "روِّج لمنتجاتك كصور متحركة",
+              "slides.description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+              "slides.without_overlay": false
+            },
+            {
+              "slides.image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
+              "slides.title": "شجّع زوار متجرك على الشراء عبر عروض خاصة",
+              "slides.description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+              "slides.without_overlay": false
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "id": "slides.image",
+              "label": "صورة البنر",
+              "format": "image",
+              "required": true,
+              "placeholder": null,
+              "description": "* المقاس المناسب للصورة هو 900×600 بكسل"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-video",
+              "label": "فيديو الخلفية (اختياري)",
+              "id": "slides.video",
+              "value": null,
+              "format": "url",
+              "required": false,
+              "placeholder": "https://www.youtube.com/watch?v=...",
+              "description": "رابط يوتيوب أو رابط ملف فيديو (MP4 أو WebM) يُعرض بدلاً من الصورة كخلفية متحركة بدون صوت. تبقى الصورة ظاهرة حتى يبدأ الفيديو، وتُعرض بدلاً منه للزوار الذين فعّلوا تقليل الحركة."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "عنوان رئيسي",
+              "multilanguage": true,
+              "id": "slides.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "يتم عرضه على الصورة بحجم بارز جداً، مع إضافة تأثير دخول للنص يضيف لمسة جمالية على معرض الصور.",
+              "placeholder": "يمكنك إضافة عنوان بارز هنا...",
+              "hide": false,
+              "minLength": 0,
+              "maxLength": 100
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "نص إضافي",
+              "multilanguage": true,
+              "id": "slides.description",
+              "value": null,
+              "description": "يتم عرضه على الصورة بحجم أصغر من العنوان الرئيسي، مع إضافة تأثير دخول للنص يضيف لمسة جمالية على معرض الصور.",
+              "format": "textarea",
+              "required": false,
+              "placeholder": "يمكنك إضافة تفاصيل إضافية هنا",
+              "minLength": 0,
+              "maxLength": 255
+            },
+            {
+              "type": "string",
+              "icon": "sicon-type-square",
+              "label": "نص الزر (اختياري)",
+              "multilanguage": true,
+              "id": "slides.btnname",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "يظهر كزر أسفل النص على الصورة. اتركه فارغاً لإخفاء الزر.",
+              "placeholder": "مثال: اكتشف التشكيلة",
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "رابط الزر",
+              "id": "slides.url",
+              "value": null,
+              "description": "الصفحة التي ينتقل إليها الزائر عند الضغط على الزر.",
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            },
+            {
+              "type": "boolean",
+              "icon": "sicon-toggle-off",
+              "label": "إزالة طبقة التعتم",
+              "description": null,
+              "id": "slides.without_overlay",
+              "format": "switch",
+              "required": false,
+              "value": false,
+              "selected": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7b65ae0b-e4d0-49d0-b723-7bf3547d5deb",
+      "title": {
+        "en": "Animated Images with Text",
+        "ar": "صور متحركة مع نصوص"
+      },
+      "icon": "sicon-image-carousel",
+      "path": "home.photos-slider-with-text",
+      "fields": [
+        {
+          "type": "boolean",
+          "icon": "sicon-layout-grid",
+          "label": "عرض داخل حاوية",
+          "description": "يعرض الصور ضمن عرض محتوى الصفحة من الجهتين، بدلاً من امتداد الشريط إلى حافة الشاشة.",
+          "id": "in_container",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-play",
+          "label": "التنقل التلقائي بين الصور",
+          "description": "ينتقل الشريط إلى الصورة التالية تلقائياً كل بضع ثوانٍ، ويتوقف أثناء تفاعل الزائر معه. عند إيقافه يتنقل الزائر بالأسهم أو بالسحب.",
+          "id": "auto_play",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "id": "slides",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 10,
+          "label": null,
+          "item_label": "صورة",
+          "value": [
+            {
+              "slides.image": "https://cdn.salla.sa/ZrBEO/MopzhoqpTkDObcKc8Q8n77AuydanfsGXdZO7iinH.jpg",
+              "slides.title": "روِّج لمنتجاتك كصور متحركة",
+              "slides.description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+              "slides.without_overlay": false
+            },
+            {
+              "slides.image": "https://cdn.salla.sa/ZrBEO/3gOhYSaIhaHxhH2IHWxJYDl9JHwxP6dGKiZFSq4K.jpg",
+              "slides.title": "شجّع زوار متجرك على الشراء عبر عروض خاصة",
+              "slides.description": "اعرض المنتجات التي تود إبرازها لزوّار متجرك في هذه المساحة",
+              "slides.without_overlay": false
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "id": "slides.image",
+              "label": "صورة البنر",
+              "format": "image",
+              "required": true,
+              "placeholder": null,
+              "description": "* المقاس المناسب للصورة هو 1200×800 بكسل"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-video",
+              "label": "فيديو الخلفية (اختياري)",
+              "id": "slides.video",
+              "value": null,
+              "format": "url",
+              "required": false,
+              "placeholder": "https://www.youtube.com/watch?v=...",
+              "description": "رابط يوتيوب أو رابط ملف فيديو (MP4 أو WebM) يُعرض بدلاً من الصورة كخلفية متحركة بدون صوت. تبقى الصورة ظاهرة حتى يبدأ الفيديو، وتُعرض بدلاً منه للزوار الذين فعّلوا تقليل الحركة."
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "عنوان رئيسي",
+              "multilanguage": true,
+              "id": "slides.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "يتم عرضه في منتصف الصورة بخط بارز.",
+              "placeholder": "يمكنك إضافة عنوان بارز هنا...",
+              "hide": false,
+              "minLength": 0,
+              "maxLength": 100
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "نص إضافي",
+              "multilanguage": true,
+              "id": "slides.description",
+              "value": null,
+              "description": "يتم عرضه أسفل العنوان بحجم أصغر.",
+              "format": "textarea",
+              "required": false,
+              "placeholder": "يمكنك إضافة تفاصيل إضافية هنا",
+              "minLength": 0,
+              "maxLength": 255
+            },
+            {
+              "type": "string",
+              "icon": "sicon-type-square",
+              "label": "نص الزر (اختياري)",
+              "multilanguage": true,
+              "id": "slides.btnname",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "يظهر كزر أسفل النص على الصورة. اتركه فارغاً لإخفاء الزر.",
+              "placeholder": "مثال: اكتشف التشكيلة",
+              "minLength": 0,
+              "maxLength": 40
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "رابط الزر",
+              "id": "slides.url",
+              "value": null,
+              "description": "الصفحة التي ينتقل إليها الزائر عند الضغط على الزر.",
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            },
+            {
+              "type": "boolean",
+              "icon": "sicon-toggle-off",
+              "label": "إزالة طبقة التعتم",
+              "description": null,
+              "id": "slides.without_overlay",
+              "format": "switch",
+              "required": false,
+              "value": false,
+              "selected": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "2b1b130b-5b37-422a-9683-e0fd367460c0",
+      "title": {
+        "en": "Quick Links",
+        "ar": "روابط سريعة"
+      },
+      "icon": "sicon-layout-grid-rearrange",
+      "path": "home.main-links",
+      "image": "https://cdn.salla.network/images/themes/raed/main-links-with-bg.jpg?v=1.1",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "with-bg",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/main-links-with-bg.jpg?v=1.1'></div>",
+          "conditions": [
+            {
+              "id": "merge_with_top_component",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "without-bg",
+          "value": "<div ><h6 >معاينة العنصر</h6><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/main-links.png?v=1.1'></div>",
+          "conditions": [
+            {
+              "id": "merge_with_top_component",
+              "operation": "=",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "multilanguage": true,
+          "id": "title",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": null,
+          "placeholder": "أدخل العنوان هنا...",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "دمج مع العنصر السابق",
+          "description": null,
+          "id": "merge_with_top_component",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-desc",
+          "value": "<small >* إزاحة كامل العنصر ومحتوياته مع العنصر السابق، وجعلهما يظهران كعنصر واحد متناسق، يكون ذا فائدة في حالة كان العنصر السابق هو (صور متحركة محسنة). </small>"
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "عرض أسهم التحرك",
+          "description": null,
+          "id": "show_controls",
+          "format": "switch",
+          "required": false,
+          "value": true,
+          "selected": true
+        },
+        {
+          "type": "boolean",
+          "icon": "sicon-toggle-off",
+          "label": "عرض روابط التصنيفات",
+          "description": "يمكنك تحديد التصنيفات بدل العناصر الخاصة، مع امكانية عرض صورة التصنيف مع العنصر",
+          "id": "show_cats",
+          "format": "switch",
+          "required": false,
+          "value": false,
+          "selected": false
+        },
+        {
+          "id": "categories",
+          "type": "items",
+          "format": "dropdown-list",
+          "label": "حدد التصنيفات",
+          "labelHTML": null,
+          "icon": "sicon-keyboard_arrow_down",
+          "selected": [],
+          "options": [],
+          "source": "categories",
+          "multichoice": true,
+          "searchable": true,
+          "required": false,
+          "conditions": [
+            {
+              "id": "show_cats",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "links",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 3,
+          "maxLength": 100,
+          "item_label": "رابط",
+          "value": [
+            {
+              "links.icon": "sicon-packed-box",
+              "links.title": "منتج جاهز",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-fabric-swatch",
+              "links.title": "خدمة حسب الطلب",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-cake",
+              "links.title": "أكل ومشروبات",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-game-controller-alt",
+              "links.title": "منتج رقمي",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-barcode-scan",
+              "links.title": "بطاقة رقمية",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-inbox-full",
+              "links.title": "مجموعة منتجات",
+              "links.url__type": "offers_link"
+            },
+            {
+              "links.icon": "sicon-calendar-date",
+              "links.title": "حجوزات",
+              "links.url__type": "offers_link"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "أيقونة الرابط",
+              "id": "links.icon",
+              "value": "sicon-store2",
+              "required": false,
+              "format": "icon",
+              "class": "form--inline",
+              "description": "تظهر عند عدم إضافة صورة للرابط"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "label": "صورة الرابط",
+              "id": "links.image",
+              "value": null,
+              "required": false,
+              "format": "image",
+              "placeholder": null,
+              "description": "تظهر بدل الأيقونة وتملأ الدائرة. المقاس المناسب 200×200 بكسل (صورة مربعة)"
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "multilanguage": true,
+              "id": "links.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": null,
+              "placeholder": "أدخل عنوان للرابط هنا...",
+              "minLength": 2,
+              "maxLength": 80
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "الرابط",
+              "id": "links.url",
+              "value": null,
+              "description": null,
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "id": "show_cats",
+              "operation": "=",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6a73e723-1357-43a3-ac70-de94a15280ef",
+      "title": {
+        "en": "Featured products",
+        "ar": "منتجات مميزة"
+      },
+      "icon": "sicon-list-play",
+      "path": "home.featured-products",
+      "image": "https://cdn.salla.network/images/themes/legacy-blocks/products_without_special_product.png",
+      "fields": [
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "label": "تبويبات المنتجات",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "item_label": "تبويب ",
+          "description": "يمكن إضافة عدة منتجات على شكل مجموعات (تبويبات)، ويمكن للزائر التنقل بينها عن طريق النقر على اسماء التبويبات",
+          "value": [
+            {
+              "items.name": "أحدث المنتجات",
+              "items.type": "latest_products",
+              "items.category": "",
+              "items.chosen_products": null
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.name",
+              "icon": "sicon-type-square",
+              "type": "string",
+              "label": "عنوان التبويب",
+              "value": "",
+              "format": "text",
+              "required": true,
+              "maxLength": 40,
+              "minLength": 1,
+              "description": "",
+              "placeholder": "عنوان التبويب",
+              "multilanguage": true
+            },
+            {
+              "id": "items.type",
+              "icon": "sicon-t-shirt",
+              "type": "items",
+              "label": "مجموعة منتجات من:",
+              "format": "dropdown-list",
+              "source": "Manual",
+              "options": [
+                {
+                  "key": "category",
+                  "label": "تصنيف",
+                  "value": "category"
+                },
+                {
+                  "key": "most_sales",
+                  "label": "الأكثر مبيعا",
+                  "value": "most_sales"
+                },
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                },
+                {
+                  "key": "chosen_products",
+                  "label": "منتجات مختارة",
+                  "value": "chosen_products"
+                },
+                {
+                  "key": "top_rated_products",
+                  "label": "الأعلى تقييما",
+                  "value": "top_rated_products"
+                },
+                {
+                  "key": "tag",
+                  "label": "منتجات مع وسم",
+                  "value": "tag"
+                }
+              ],
+              "required": true,
+              "selected": [
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                }
+              ],
+              "description": ""
+            },
+            {
+              "id": "items.chosen_products",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "المنتجات المختارة",
+              "format": "dropdown-list",
+              "source": "products",
+              "options": [],
+              "selected": [],
+              "maxLength": 6,
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "chosen_products",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "",
+              "multichoice": true
+            },
+            {
+              "id": "items.category",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "التصنيف",
+              "format": "dropdown-list",
+              "source": "categories",
+              "options": [],
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "category",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": ""
+            },
+            {
+              "id": "items.tag",
+              "icon": "sicon-tag",
+              "type": "items",
+              "label": "الوسم",
+              "format": "dropdown-list",
+              "source": "products_tags",
+              "options": [],
+              "required": true,
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "tag",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "اختر وسم المنتجات التي تريد عرضها"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5534e3c8-4c3c-480c-b547-d2f74d50f39e",
+      "title": {
+        "en": "Special offer + products",
+        "ar": "عرض خاص + منتجات"
+      },
+      "icon": "sicon-discount-calculator",
+      "path": "home.featured-products-special-offer",
+      "image": "https://cdn.salla.network/images/themes/legacy-blocks/special_offer_with_products.png",
+      "fields": [
+        {
+          "id": "main_product_title",
+          "icon": "sicon-type-square",
+          "type": "string",
+          "label": "المنتج الرئيسي",
+          "value": "",
+          "format": "text",
+          "required": true,
+          "maxLength": 100,
+          "minLength": 1,
+          "description": "",
+          "placeholder": "العنوان الرئيسي",
+          "multilanguage": true
+        },
+        {
+          "id": "main_product",
+          "icon": "sicon-keyboard_arrow_down",
+          "type": "items",
+          "label": "منتج عليه عرض تخفيض",
+          "format": "dropdown-list",
+          "source": "products",
+          "options": [],
+          "selected": [],
+          "searchable": true,
+          "description": "في حال إختيار منتج، سيتم عرضه بشكل بارز وبجواره بطاقات لأربعة منتجات"
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "label": "تبويبات المنتجات",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "item_label": "تبويب ",
+          "description": "يمكن إضافة عدة منتجات على شكل مجموعات (تبويبات)، ويمكن للزائر التنقل بينها عن طريق النقر على اسماء التبويبات",
+          "value": [
+            {
+              "items.name": "أحدث المنتجات",
+              "items.type": "latest_products",
+              "items.category": "",
+              "items.chosen_products": null
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.name",
+              "icon": "sicon-type-square",
+              "type": "string",
+              "label": "عنوان التبويب",
+              "value": "",
+              "format": "text",
+              "required": true,
+              "maxLength": 40,
+              "minLength": 1,
+              "description": "",
+              "placeholder": "عنوان التبويب",
+              "multilanguage": true
+            },
+            {
+              "id": "items.type",
+              "icon": "sicon-t-shirt",
+              "type": "items",
+              "label": "مجموعة منتجات من:",
+              "format": "dropdown-list",
+              "source": "Manual",
+              "options": [
+                {
+                  "key": "category",
+                  "label": "تصنيف",
+                  "value": "category"
+                },
+                {
+                  "key": "most_sales",
+                  "label": "الأكثر مبيعا",
+                  "value": "most_sales"
+                },
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                },
+                {
+                  "key": "chosen_products",
+                  "label": "منتجات مختارة",
+                  "value": "chosen_products"
+                },
+                {
+                  "key": "top_rated_products",
+                  "label": "الأعلى تقييما",
+                  "value": "top_rated_products"
+                },
+                {
+                  "key": "tag",
+                  "label": "منتجات مع وسم",
+                  "value": "tag"
+                }
+              ],
+              "required": true,
+              "selected": [
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                }
+              ],
+              "description": ""
+            },
+            {
+              "id": "items.chosen_products",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "المنتجات المختارة",
+              "format": "dropdown-list",
+              "source": "products",
+              "options": [],
+              "selected": [],
+              "maxLength": 6,
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "chosen_products",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "",
+              "multichoice": true
+            },
+            {
+              "id": "items.category",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "التصنيف",
+              "format": "dropdown-list",
+              "source": "categories",
+              "options": [],
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "category",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": ""
+            },
+            {
+              "id": "items.tag",
+              "icon": "sicon-tag",
+              "type": "items",
+              "label": "الوسم",
+              "format": "dropdown-list",
+              "source": "products_tags",
+              "options": [],
+              "required": true,
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "tag",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "اختر وسم المنتجات التي تريد عرضها"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "88cd8243-20fb-43df-be65-6a8bee601ea8",
+      "title": {
+        "en": "Featured product + products",
+        "ar": "منتج مميز + منتجات"
+      },
+      "icon": "sicon-star2",
+      "path": "home.featured-products-special-product",
+      "image": "https://cdn.salla.network/images/themes/legacy-blocks/products_with_special_product.png",
+      "fields": [
+        {
+          "id": "static-desc",
+          "type": "static",
+          "format": "description",
+          "value": "\nيفضل إضافة مجموعتان (تبويبان) من المنتجات لطريقة العرض هذه\n"
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "label": "تبويبات المنتجات",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 4,
+          "item_label": "تبويب ",
+          "description": "يمكن إضافة عدة منتجات على شكل مجموعات (تبويبات)، ويمكن للزائر التنقل بينها عن طريق النقر على اسماء التبويبات",
+          "value": [
+            {
+              "items.name": "أحدث المنتجات",
+              "items.type": "latest_products",
+              "items.category": "",
+              "items.chosen_products": null,
+              "items.special_product": null
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.name",
+              "icon": "sicon-type-square",
+              "type": "string",
+              "label": "عنوان التبويب",
+              "value": "",
+              "format": "text",
+              "required": true,
+              "maxLength": 40,
+              "minLength": 1,
+              "description": "",
+              "placeholder": "عنوان التبويب",
+              "multilanguage": true
+            },
+            {
+              "id": "items.type",
+              "icon": "sicon-t-shirt",
+              "type": "items",
+              "label": "مجموعة منتجات من:",
+              "format": "dropdown-list",
+              "source": "Manual",
+              "options": [
+                {
+                  "key": "category",
+                  "label": "تصنيف",
+                  "value": "category"
+                },
+                {
+                  "key": "most_sales",
+                  "label": "الأكثر مبيعا",
+                  "value": "most_sales"
+                },
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                },
+                {
+                  "key": "chosen_products",
+                  "label": "منتجات مختارة",
+                  "value": "chosen_products"
+                },
+                {
+                  "key": "top_rated_products",
+                  "label": "الأعلى تقييما",
+                  "value": "top_rated_products"
+                },
+                {
+                  "key": "tag",
+                  "label": "منتجات مع وسم",
+                  "value": "tag"
+                }
+              ],
+              "required": true,
+              "selected": [
+                {
+                  "key": "latest_products",
+                  "label": "أحدث المنتجات",
+                  "value": "latest_products"
+                }
+              ],
+              "description": ""
+            },
+            {
+              "id": "items.chosen_products",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "المنتجات المختارة",
+              "format": "dropdown-list",
+              "source": "products",
+              "options": [],
+              "selected": [],
+              "maxLength": 6,
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "chosen_products",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "",
+              "multichoice": true
+            },
+            {
+              "id": "items.category",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "التصنيف",
+              "format": "dropdown-list",
+              "source": "categories",
+              "options": [],
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "category",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": ""
+            },
+            {
+              "id": "items.tag",
+              "icon": "sicon-tag",
+              "type": "items",
+              "label": "الوسم",
+              "format": "dropdown-list",
+              "source": "products_tags",
+              "options": [],
+              "required": true,
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "items.type",
+                  "operation": "=",
+                  "value": "tag",
+                  "value_index": ".",
+                  "collection_id": "items"
+                }
+              ],
+              "searchable": true,
+              "description": "اختر وسم المنتجات التي تريد عرضها"
+            },
+            {
+              "id": "items.special_product",
+              "icon": "sicon-keyboard_arrow_down",
+              "type": "items",
+              "label": "منتج مميز",
+              "format": "dropdown-list",
+              "source": "products",
+              "options": [],
+              "selected": [],
+              "searchable": true,
+              "description": "في حال إختيار منتج، سيتم عرضه بشكل بارز وبجواره بطاقات لثلاثة منتجات"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "9a758d20-2ce4-4782-91fe-c04466464588",
+      "title": {
+        "en": "Animated products with a background",
+        "ar": "منتجات متحركة مع خلفية"
+      },
+      "icon": "sicon-list-play",
+      "path": "home.slider-products-with-header",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/slider-products-with-bg.png?v=1.1",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "with-bg",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/slider-products-with-bg.png?v=1.1'></div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-image",
+          "value": "https://cdn.salla.sa/form-builder/D7bG3pgSit43TheOejBOZV7LIfG1y1Cj0hWLmgIh.jpg",
+          "label": "صورة الخلفية",
+          "id": "background",
+          "format": "image",
+          "required": true,
+          "placeholder": null,
+          "description": "* المقاس المناسب للصورة هو 1233×500 بكسل",
+          "settings": {
+            "height": 580,
+            "width": 1400
+          }
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "عنوان رئيسي",
+          "multilanguage": true,
+          "id": "title",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": null,
+          "placeholder": "يمكنك إضافة العنوان الرئيسي هنا...",
+          "hide": false,
+          "minLength": 0,
+          "maxLength": "80"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "نص توضيحي",
+          "multilanguage": true,
+          "id": "description",
+          "value": null,
+          "description": null,
+          "format": "textarea",
+          "required": false,
+          "placeholder": "يمكنك إضافة وصف لهذا القسم هنا...",
+          "minLength": 0,
+          "maxLength": "256"
+        },
+        {
+          "type": "items",
+          "icon": "sicon-keyboard_arrow_down",
+          "label": "منتجات",
+          "id": "products",
+          "format": "dropdown-list",
+          "description": null,
+          "selected": [],
+          "options": [],
+          "required": true,
+          "multichoice": true,
+          "source": "products",
+          "searchable": true,
+          "maxLength": 8,
+          "minLength": 1,
+          "value": []
+        },
+        {
+          "type": "items",
+          "icon": "sicon-link",
+          "label": "رابط عرض الكل",
+          "id": "display_all_url",
+          "value": [],
+          "description": "عند إختيار رابط فارغ سيتم إخفاء زر 'عرض الكل'",
+          "required": false,
+          "format": "variable-list",
+          "searchable": true,
+          "source": "custom",
+          "sources": [
+            {
+              "label": "منتج",
+              "key": "products",
+              "value": "products"
+            },
+            {
+              "label": "منتجات مع وسم",
+              "key": "products_tags",
+              "value": "products_tags"
+            },
+            {
+              "label": "تصنيف",
+              "key": "categories",
+              "value": "categories"
+            },
+            {
+              "label": "ماركة تجارية",
+              "key": "brands",
+              "value": "brands"
+            },
+            {
+              "label": "صفحة تعريفية",
+              "key": "pages",
+              "value": "pages"
+            },
+            {
+              "label": "مقالة",
+              "key": "blog_articles",
+              "value": "blog_articles"
+            },
+            {
+              "label": "تصنيف ضمن المدونة",
+              "key": "blog_categories",
+              "value": "blog_categories"
+            },
+            {
+              "label": "التخفيضات",
+              "key": "offers_link",
+              "value": "offers_link"
+            },
+            {
+              "label": "الماركات التجارية",
+              "key": "brands_link",
+              "value": "brands_link"
+            },
+            {
+              "label": "المدونة",
+              "key": "blog_link",
+              "value": "blog_link"
+            },
+            {
+              "label": "رابط خارجي",
+              "key": "custom",
+              "value": "custom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "b89edc4a-ce0b-468f-8323-2da48147bb32",
+      "title": {
+        "en": "Enhanced square images",
+        "ar": "صور مربعة (محسنة)"
+      },
+      "icon": "sicon-image",
+      "path": "home.enhanced-square-banners",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/square-images.png?v=1.1",
+      "is_default": false,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "with-bg",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/square-images.png?v=1.1'></div>"
+        },
+        {
+          "type": "static",
+          "format": "description",
+          "id": "banners-note",
+          "value": "<div style='background-color:#f5f5f5;border-radius:8px;padding:12px 16px;margin-bottom:16px;color:#333;font-size:14px;line-height:1.6;direction:inherit;text-align:inherit;'><strong style='color:#e53e3e;'>تنبيه:</strong> يتم اقتصاص الصور من الأطراف لتناسب مقاسات الشاشات، لذا يُرجى مراعاة الأجزاء المقتصّة طولاً وعرضاً عند التصميم لتظهر الصورة كاملة قدر الإمكان.</div>"
+        },
+        {
+          "id": "banners",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 5,
+          "label": "قائمة الصور",
+          "item_label": "صورة",
+          "value": [
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/pzOCEw10wCfXeVSpKnL0Ifd1O9ZkTfnZ17RkE14R.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            },
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            },
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            },
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            },
+            {
+              "banners.image": "https://cdn.salla.sa/mQgZlG/lkyDjYwvWJNmAQoGnLALLcUkm66rCCDbTyVlSGdH.jpg",
+              "banners.url": null,
+              "banners.title": "تصفَّح حسب التصنيف",
+              "banners.description": "سهِّل تجربة التسوُّق والوصول لمنتجاتك"
+            }
+          ],
+          "fields": [
+            {
+              "type": "string",
+              "icon": "sicon-image",
+              "value": null,
+              "label": "صورة البنر",
+              "id": "banners.image",
+              "format": "image",
+              "required": true,
+              "placeholder": null,
+              "description": "* المقاس المناسب للصورة هو 640×427 بكسل",
+              "settings": {
+                "height": 427,
+                "width": 640
+              }
+            },
+            {
+              "type": "items",
+              "icon": "sicon-link",
+              "label": "الرابط",
+              "id": "banners.url",
+              "value": null,
+              "description": null,
+              "required": false,
+              "format": "variable-list",
+              "searchable": true,
+              "source": "custom",
+              "sources": [
+                {
+                  "label": "منتج",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "منتجات مع وسم",
+                  "key": "products_tags",
+                  "value": "products_tags"
+                },
+                {
+                  "label": "تصنيف",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "ماركة تجارية",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "صفحة تعريفية",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "مقالة",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "تصنيف ضمن المدونة",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "التخفيضات",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "الماركات التجارية",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "المدونة",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "رابط خارجي",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "label": "عنوان رئيسي",
+              "multilanguage": true,
+              "id": "banners.title",
+              "value": null,
+              "required": false,
+              "format": "text",
+              "description": "نص يتم إضافته على الصورة بنمط خط كبير",
+              "placeholder": "أدخل النص هنا...",
+              "hide": false,
+              "minLength": 0,
+              "maxLength": 100
+            },
+            {
+              "type": "string",
+              "icon": "sicon-typography",
+              "label": "نص توضيحي",
+              "multilanguage": true,
+              "id": "banners.description",
+              "value": null,
+              "description": "نص يتم إضافته على الصورة بخط أصغر من العنوان الرئيسي",
+              "format": "textarea",
+              "required": false,
+              "placeholder": "Your text here",
+              "minLength": 0,
+              "maxLength": 255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "25f6cf26-a53f-4954-9b32-739b311b32c7",
+      "title": {
+        "en": "Brands",
+        "ar": "الماركات التجارية"
+      },
+      "icon": "sicon-award-ribbon",
+      "path": "home.brands",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1",
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "with-bg",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/brands.png?v=1.1'></div>"
+        },
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان",
+          "multilanguage": true,
+          "id": "title",
+          "required": false,
+          "format": "text",
+          "description": null,
+          "placeholder": "أدخل العنوان هنا...",
+          "minLength": 0,
+          "maxLength": 200,
+          "value": "تصفح من خلال العلامات التجارية"
+        },
+        {
+          "type": "items",
+          "icon": "sicon-keyboard_arrow_down",
+          "label": "الماركات التجارية",
+          "id": "brands",
+          "format": "dropdown-list",
+          "description": null,
+          "selected": [],
+          "options": [],
+          "required": true,
+          "multichoice": true,
+          "searchable": true,
+          "source": "brands"
+        }
+      ]
+    },
+    {
+      "key": "f3372a16-2ec0-4345-b03f-867f443f628e",
+      "title": {
+        "en": "Blog",
+        "ar": "المدونة"
+      },
+      "icon": "sicon-journal-pencil",
+      "path": "home.blog",
+      "fields": [
+        {
+          "type": "string",
+          "icon": "sicon-format-text-alt",
+          "label": "العنوان الرئيسي",
+          "multilanguage": true,
+          "id": "title",
+          "value": "المدونة",
+          "required": false,
+          "format": "text",
+          "description": "يظهر أعلى المقالات. اتركه فارغاً لإخفائه.",
+          "placeholder": "مثال: المدونة",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        {
+          "type": "string",
+          "icon": "sicon-typography",
+          "label": "العنوان الفرعي",
+          "multilanguage": true,
+          "id": "description",
+          "value": null,
+          "required": false,
+          "format": "text",
+          "description": "يظهر أسفل العنوان الرئيسي بخط أصغر. اتركه فارغاً لإخفائه.",
+          "placeholder": "مثال: تصفح أحدث مقالات المدونة",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        {
+          "type": "string",
+          "icon": "sicon-color-palette",
+          "label": "لون الخلفية",
+          "id": "background_color",
+          "format": "color",
+          "required": false,
+          "value": "#f9fafb",
+          "description": "لون خلفية العنصر خلف المقالات. اللون الرمادي الفاتح هو الافتراضي."
+        },
+        {
+          "type": "items",
+          "icon": "sicon-journal-pencil",
+          "label": "مقالات المدونة",
+          "id": "posts",
+          "format": "dropdown-list",
+          "description": "اختر المقالات التي تظهر في العنصر، وتُعرض لكل مقالة صورتها وعنوانها ونبذة عنها وتاريخ نشرها وكاتبها.",
+          "selected": [],
+          "options": [],
+          "required": true,
+          "multichoice": true,
+          "source": "blog_articles",
+          "searchable": true,
+          "minLength": 1,
+          "maxLength": 10
+        }
+      ]
+    },
+    {
+      "key": "ea60e7d2-8433-51ba-be67-0f0bb35533e6",
+      "title": {
+        "ar": "قصة العلامة والإحصائيات",
+        "en": "Brand story & stats"
+      },
+      "icon": "sicon-star",
+      "path": "home.nukhba-story",
+      "is_default": true,
+      "fields": [
+        {
+          "id": "tag",
+          "key": "71a3280f-ed04-5536-bbf4-250f0ef9c42e",
+          "type": "string",
+          "format": "text",
+          "label": "النص الصغير",
+          "icon": "sicon-format-text-alt",
+          "value": "لماذا متجر النخبة؟",
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "1caf72ca-816c-51f2-92ee-16f3aa76f726",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "value": "تجربة تسوق مصممة بعناية لتليق بذوقك",
+          "required": false
+        },
+        {
+          "id": "text",
+          "key": "6598d399-9ddd-5753-ad86-ee2511f33b3b",
+          "type": "string",
+          "format": "textarea",
+          "label": "النص",
+          "icon": "sicon-format-text-alt",
+          "value": "نحرص على انتقاء كل منتج بمعايير جودة صارمة، مع تغليف فاخر جاهز للإهداء وخدمة عملاء مخصصة لمساعدتك في كل خطوة.",
+          "required": false
+        },
+        {
+          "id": "btn_text",
+          "key": "c241de54-50c1-5a64-9250-baaa973c69ca",
+          "type": "string",
+          "format": "text",
+          "label": "نص الزر",
+          "icon": "sicon-format-text-alt",
+          "value": "اكتشف قصتنا",
+          "required": false
+        },
+        {
+          "id": "btn_url",
+          "key": "608115a8-3b1a-507b-bfc6-1f2ed7143e57",
+          "type": "string",
+          "format": "url",
+          "label": "رابط الزر",
+          "icon": "sicon-link",
+          "value": "/",
+          "required": false
+        },
+        {
+          "id": "stats",
+          "key": "2d4b9353-9019-5c69-aaaa-b44c1925a94e",
+          "type": "collection",
+          "format": "collection",
+          "label": "الإحصائيات",
+          "item_label": "إحصائية",
+          "icon": "sicon-list-add",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 3,
+          "fields": [
+            {
+              "id": "stats.value",
+              "key": "943621f1-c913-5483-80ab-7fc2c3451e89",
+              "type": "string",
+              "format": "text",
+              "label": "الرقم",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": true
+            },
+            {
+              "id": "stats.label",
+              "key": "68649149-ffd4-537d-9d26-f34d9def75d7",
+              "type": "string",
+              "format": "text",
+              "label": "الوصف",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": false
+            }
+          ],
+          "value": [
+            {
+              "stats.value": "+15,000",
+              "stats.label": "عميل سعيد"
+            },
+            {
+              "stats.value": "4.9/5",
+              "stats.label": "متوسط التقييم"
+            },
+            {
+              "stats.value": "24 ساعة",
+              "stats.label": "تجهيز وشحن سريع"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "541cc423-90c7-4230-8a33-a0342cfde4ad",
+      "title": {
+        "en": "Custom testimonials",
+        "ar": "آراء عملاء مخصصة"
+      },
+      "icon": "sicon-chat-bubbles",
+      "path": "home.custom-testimonials",
+      "image": "https://cdn.salla.network/images/themes/raed/preview-images/custom-testimonials.png?v=1.1",
+      "is_default": true,
+      "fields": [
+        {
+          "type": "static",
+          "format": "description",
+          "id": "static-desc",
+          "value": "<div ><img class='w-full' src='https://cdn.salla.network/images/themes/raed/preview-images/custom-testimonials.png?v=1.1'></div>"
+        },
+        {
+          "id": "items",
+          "key": "0473eb46-c7f5-44c5-bd6f-b1fe716a5e64",
+          "type": "collection",
+          "format": "collection",
+          "label": "التقييمات",
+          "description": null,
+          "labelHTML": null,
+          "item_label": "التقييم",
+          "icon": "sicon-list-add",
+          "value": [
+            {
+              "items.name": "سارة العتيبي",
+              "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_female.png",
+              "items.stars": 5,
+              "items.text": "تجربة تسوق رائعة جداً، التغليف فاخر والتوصيل كان أسرع مما توقعت. أنصح بالتعامل معهم بشدة."
+            },
+            {
+              "items.name": "خالد الدوسري",
+              "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_male.png",
+              "items.stars": 5,
+              "items.text": "الجودة تفوق السعر بمراحل، وخدمة العملاء متجاوبة جداً وسريعة في الرد."
+            },
+            {
+              "items.name": "نورة القحطاني",
+              "items.avatar": "https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/avatar_female.png",
+              "items.stars": 5,
+              "items.text": "أفضل متجر تعاملت معه في سلة من ناحية الترتيب وسهولة الطلب والوضوح."
+            }
+          ],
+          "fields": [
+            {
+              "id": "items.name",
+              "key": "04e34d04-d1c3-4b75-b1d6-4e5b4ed22623",
+              "type": "string",
+              "format": "text",
+              "label": "اسم العميل",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "اسم العميل",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "multilanguage": false,
+              "required": false
+            },
+            {
+              "id": "items.avatar",
+              "key": "9ae4a6cc-7d20-4ae9-8bc0-33b2452502ca",
+              "type": "string",
+              "format": "image",
+              "label": "صورة العميل",
+              "description": "المقاس المناسب للصورة هو 68*68 بكسل",
+              "labelHTML": null,
+              "placeholder": "e.g. https://hostname.com/image.png",
+              "icon": "sicon-image",
+              "value": null,
+              "required": true
+            },
+            {
+              "id": "items.stars",
+              "type": "number",
+              "format": "integer",
+              "label": "عدد النجوم",
+              "description": null,
+              "key": "f0caf793-88f8-4178-b1cc-a7ace5c09ff6",
+              "labelHTML": "من 1 إلى 5",
+              "placeholder": "القيمة",
+              "icon": "sicon-pencil-ruler",
+              "value": 5,
+              "required": false,
+              "minimum": 1,
+              "maximum": 5
+            },
+            {
+              "id": "items.text",
+              "key": "0d474cc4-39f6-4495-8e24-a8eb10d4bbab",
+              "type": "string",
+              "format": "textarea",
+              "label": "نص التقييم",
+              "description": null,
+              "labelHTML": null,
+              "placeholder": "نص التقييم",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "multilanguage": true,
+              "required": false
+            }
+          ],
+          "required": false,
+          "minLength": 1,
+          "maxLength": 30
+        }
+      ]
+    },
+    {
+      "key": "559c0ab8-8ed4-5252-9b36-b43fbbbb043b",
+      "title": {
+        "ar": "الأسئلة الشائعة",
+        "en": "FAQ"
+      },
+      "icon": "sicon-help",
+      "path": "home.nukhba-faq",
+      "is_default": true,
+      "fields": [
+        {
+          "id": "tag",
+          "key": "71a3280f-ed04-5536-bbf4-250f0ef9c42e",
+          "type": "string",
+          "format": "text",
+          "label": "النص الصغير",
+          "icon": "sicon-format-text-alt",
+          "value": "لديك استفسار؟",
+          "required": false
+        },
+        {
+          "id": "title",
+          "key": "1caf72ca-816c-51f2-92ee-16f3aa76f726",
+          "type": "string",
+          "format": "text",
+          "label": "العنوان",
+          "icon": "sicon-format-text-alt",
+          "value": "الأسئلة الشائعة",
+          "required": false
+        },
+        {
+          "id": "items",
+          "key": "b0d48787-e894-58d9-b710-b5a85e4f067d",
+          "type": "collection",
+          "format": "collection",
+          "label": "الأسئلة",
+          "item_label": "سؤال",
+          "icon": "sicon-list-add",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 12,
+          "fields": [
+            {
+              "id": "items.question",
+              "key": "1159c39c-56d2-5ffb-b123-df1bd3716eff",
+              "type": "string",
+              "format": "text",
+              "label": "السؤال",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": true
+            },
+            {
+              "id": "items.answer",
+              "key": "94444cc0-dc95-557a-93c6-5d7d44c0967e",
+              "type": "string",
+              "format": "textarea",
+              "label": "الإجابة",
+              "icon": "sicon-format-text-alt",
+              "value": null,
+              "required": false
+            }
+          ],
+          "value": [
+            {
+              "items.question": "كم تستغرق مدة الشحن والتوصيل؟",
+              "items.answer": "يتم تجهيز الطلبات خلال 24 ساعة، ويستغرق التوصيل داخل المدن الرئيسية من 1 إلى 3 أيام عمل، ولباقي المناطق من 3 إلى 5 أيام عمل."
+            },
+            {
+              "items.question": "هل جميع المنتجات أصلية ومضمونة؟",
+              "items.answer": "نعم، نضمن لك أن جميع منتجاتنا أصلية 100% وتخضع لفحص الجودة قبل الشحن مع ضمان استبدال واسترجاع مرن."
+            },
+            {
+              "items.question": "ما هي طرق الدفع المتاحة في المتجر؟",
+              "items.answer": "نوفر الدفع عبر مدى، البطاقات الائتمانية (Visa / Mastercard)، Apple Pay، بالإضافة إلى خيارات التقسيط عبر تمارا وتابّي."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
