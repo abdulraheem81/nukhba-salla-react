@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { nukhbaBlockColors } from '../../../lib/nukhbaBlockColors';
 
 interface FeatureItem {
   icon?: string;
@@ -16,7 +17,7 @@ export const NukhbaFeatures = memo(function NukhbaFeatures({ data }: NukhbaFeatu
   if (!items.length) return null;
 
   return (
-    <div className="nukhba-features">
+    <div className="nukhba-features" {...nukhbaBlockColors(data, 'features')}>
       <div className="container nukhba-features__grid">
         {items.map((item, i) => (
           <div key={i} className="nukhba-feature">

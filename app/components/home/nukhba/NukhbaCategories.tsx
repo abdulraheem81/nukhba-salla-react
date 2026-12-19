@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { SectionHeader } from '../../nukhba/SectionHeader';
+import { nukhbaBlockColors } from '../../../lib/nukhbaBlockColors';
 
 interface CategoryItem {
   title?: string;
@@ -27,7 +28,7 @@ export const NukhbaCategories = memo(function NukhbaCategories({ data }: NukhbaC
   if (!items.length) return null;
 
   return (
-    <div className="nukhba-categories">
+    <div className="nukhba-categories" {...nukhbaBlockColors(data, 'categories')}>
       <div className="container">
         <SectionHeader
           tag={data.tag}

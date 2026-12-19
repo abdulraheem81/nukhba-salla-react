@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { Countdown } from '../../nukhba/Countdown';
+import { nukhbaBlockColors } from '../../../lib/nukhbaBlockColors';
 
 export interface NukhbaHeroProps {
   data: {
@@ -24,7 +25,7 @@ export const NukhbaHero = memo(function NukhbaHero({ data }: NukhbaHeroProps) {
   const showCountdown = data.show_countdown !== false && !!data.sale_end;
 
   return (
-    <div className="nukhba-hero">
+    <div className="nukhba-hero" {...nukhbaBlockColors(data, 'hero')}>
       <div className="container nukhba-hero__grid">
         <div className="nukhba-hero__content">
           {data.eyebrow && <span className="nukhba-hero__eyebrow">{data.eyebrow}</span>}

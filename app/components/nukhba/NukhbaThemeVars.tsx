@@ -1,15 +1,26 @@
 import { useTheme } from '@salla.sa/twilight-theme-engine/hooks/useTheme';
-import type { NukhbaSettings } from '../../lib/nukhbaSettings';
-
-const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+import { buildNukhbaCss, nukhbaFontHref, type NukhbaSettings } from '../../lib/nukhbaSettings';
 
 /**
- * Exposes the `accent_color` merchant setting as `--nukhba-accent`.
+ * Applies the Nukhba merchant settings as CSS:
+ * - `accent_color` → `--nukhba-accent`
+ * - `font_family` → loads the Google font and sets `--font-main`
+ * - `custom_colors_active` + heading/text/button/icon colors
  * The primary color comes from the store's own color (Salla `color` feature → `--color-primary`).
  */
 export function NukhbaThemeVars() {
   const settings = useTheme().settings as NukhbaSettings | undefined;
-  const raw = String(settings?.accent_color ?? '').trim();
-  const accent = HEX.test(raw) ? raw : '#C8A96A';
-  return <style>{`:root{--nukhba-accent:${accent}}`}</style>;
+  const fontHref = nukhbaFontHref(settings);
+  return (
+    <>
+      {fontHref && (
+        <>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link rel="stylesheet" href={fontHref} />
+        </>
+      )}
+      <style>{buildNukhbaCss(settings)}</style>
+    </>
+  );
 }

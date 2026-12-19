@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { Image, Link } from '@salla.sa/twilight-theme-engine/common';
+import { nukhbaBlockColors } from '../../../lib/nukhbaBlockColors';
 
 /** Built-in fashion artwork, shown when the merchant has not uploaded a banner image. */
 const ART: Record<string, { paths: string[]; fill: string; stroke: string }> = {
@@ -54,7 +55,7 @@ export const NukhbaBanner = memo(function NukhbaBanner({ data }: NukhbaBannerPro
   const art = ART[pick(data.art, Object.keys(ART), 'coat')];
 
   return (
-    <div className="nukhba-banner">
+    <div className="nukhba-banner" {...nukhbaBlockColors(data, 'banner')}>
       <div className="container">
         <div className={`nukhba-banner__card nukhba-banner__card--${tone}`}>
           <div className="nukhba-banner__content">

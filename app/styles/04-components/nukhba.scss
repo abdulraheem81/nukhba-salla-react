@@ -9,6 +9,11 @@
   --nukhba-accent-ink: color-mix(in srgb, var(--nukhba-accent) 69%, #000);
   --nukhba-ink: #0f172a;
   --nukhba-ink-muted: #64748b;
+  /* Headings follow the store color unless the merchant sets heading_color. */
+  --nukhba-heading: var(--color-primary);
+  /* Button background and icon color, overridable from theme settings. */
+  --nukhba-btn-bg: var(--color-primary);
+  --nukhba-icon: var(--nukhba-accent-ink);
   --nukhba-surface: #fafafa;
   --nukhba-card: #ffffff;
   --nukhba-border: rgba(15, 23, 42, 0.08);
@@ -30,8 +35,8 @@
   transition: var(--nukhba-ease);
 
   &--primary {
-    background: var(--color-primary);
-    color: var(--color-primary-reverse, #fff);
+    background: var(--nukhba-btn-bg);
+    color: var(--nukhba-btn-text, var(--color-primary-reverse, #fff));
     box-shadow: 0 8px 20px -6px rgba(30, 41, 59, 0.4);
 
     &:hover {
@@ -42,18 +47,18 @@
   }
 
   &--outline {
-    border: 1.5px solid var(--color-primary);
-    color: var(--color-primary);
+    border: 1.5px solid var(--nukhba-btn-bg);
+    color: var(--nukhba-btn-bg);
 
     &:hover {
-      background: var(--color-primary);
-      color: var(--color-primary-reverse, #fff);
+      background: var(--nukhba-btn-bg);
+      color: var(--nukhba-btn-text, var(--color-primary-reverse, #fff));
     }
   }
 
   &--accent {
-    background: var(--nukhba-accent);
-    color: var(--nukhba-ink);
+    background: var(--nukhba-btn-accent-bg, var(--nukhba-accent));
+    color: var(--nukhba-btn-accent-text, var(--nukhba-ink));
     padding: 0.75rem 1.4rem;
 
     &:hover {
@@ -131,7 +136,7 @@
 .nukhba-section-title {
   font-size: 1.85rem;
   font-weight: 800;
-  color: var(--color-primary);
+  color: var(--nukhba-heading);
   line-height: 1.3;
 }
 
@@ -176,7 +181,7 @@
     font-size: clamp(2.1rem, 4vw, 3.4rem);
     font-weight: 800;
     line-height: 1.25;
-    color: var(--color-primary);
+    color: var(--nukhba-heading);
     margin-bottom: 1.25rem;
   }
 
@@ -272,7 +277,7 @@
     height: 48px;
     border-radius: 14px;
     background: color-mix(in srgb, var(--nukhba-accent) 16%, transparent);
-    color: var(--nukhba-accent-ink);
+    color: var(--nukhba-icon);
     display: grid;
     place-items: center;
     font-size: 1.25rem;
@@ -445,7 +450,7 @@
       }
 
       .nukhba-banner__title {
-        color: var(--color-primary);
+        color: var(--nukhba-heading);
       }
 
       .nukhba-banner__text {
@@ -546,13 +551,13 @@
     padding: 1.25rem 1.5rem;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--nukhba-heading);
     text-align: start;
   }
 
   &__icon {
     font-size: 1.35rem;
-    color: var(--nukhba-accent-ink);
+    color: var(--nukhba-icon);
     transition: transform 0.25s ease;
 
     .is-open & {
@@ -657,4 +662,132 @@
   .nukhba-countdown__unit span {
     font-size: 1.2rem;
   }
+}
+
+/* ==========================================================================
+   Per-block colors. A home block's `custom_colors` switch + `*_color` fields
+   become inline `--nb-*` variables on the block root, which also gets
+   `data-nb-colors` (app/lib/nukhbaBlockColors.ts). Each rule below only
+   reads variables that block declares in twilight.json.
+   ========================================================================== */
+
+/* Hero with countdown */
+.nukhba-hero[data-nb-colors] {
+  background-color: var(--nb-bg);
+
+  .nukhba-hero__eyebrow { color: var(--nb-tag); }
+  .nukhba-hero__title,
+  .nukhba-hero__flash-label { color: var(--nb-title); }
+  .nukhba-hero__subtitle,
+  .nukhba-hero__flash-note { color: var(--nb-text); }
+
+  .nukhba-btn--primary {
+    background: var(--nb-btn-bg);
+    color: var(--nb-btn-text);
+  }
+
+  .nukhba-btn--outline {
+    border-color: var(--nb-btn-bg);
+    color: var(--nb-btn-bg);
+
+    &:hover {
+      background: var(--nb-btn-bg);
+      color: var(--nb-btn-text);
+    }
+  }
+
+  .nukhba-glass-card {
+    background: var(--nb-card-bg);
+    border-color: var(--nb-card-bg);
+  }
+
+  .nukhba-countdown__unit {
+    background: var(--nb-counter-bg);
+    color: var(--nb-counter-text);
+
+    span { color: var(--nb-counter-text); }
+  }
+}
+
+/* Features strip */
+.nukhba-features[data-nb-colors] {
+  background: var(--nb-bg);
+
+  .nukhba-feature__icon {
+    background: var(--nb-icon-bg) !important;
+    color: var(--nb-icon);
+  }
+  .nukhba-feature h3 { color: var(--nb-title); }
+  .nukhba-feature p { color: var(--nb-text); }
+}
+
+/* Featured categories */
+.nukhba-categories[data-nb-colors] {
+  background-color: var(--nb-bg);
+
+  .nukhba-section-tag { color: var(--nb-tag); }
+  .nukhba-section-title,
+  .nukhba-view-all { color: var(--nb-title); }
+
+  .nukhba-category {
+    /* Image cards keep their inline background-image. */
+    background-image: none;
+    background-color: var(--nb-card-bg);
+    color: var(--nb-card-text);
+
+    p { color: var(--nb-card-text); opacity: 0.8; }
+  }
+
+  .nukhba-category__badge {
+    background: var(--nb-badge-bg);
+    color: var(--nb-badge-text);
+  }
+}
+
+/* Brand story & stats */
+.nukhba-story[data-nb-colors] {
+  background: var(--nb-bg);
+
+  .nukhba-section-tag { color: var(--nb-tag); }
+  .nukhba-story__title { color: var(--nb-title); }
+  .nukhba-story__text,
+  .nukhba-stat span { color: var(--nb-text); }
+
+  .nukhba-btn--accent {
+    background: var(--nb-btn-bg);
+    color: var(--nb-btn-text);
+  }
+
+  .nukhba-stat {
+    background: var(--nb-stat-bg);
+    border-color: var(--nb-stat-bg);
+
+    strong { color: var(--nb-stat); }
+  }
+}
+
+/* Promo banner (colors the card; overrides the dark / light tone) */
+.nukhba-banner[data-nb-colors] {
+  .nukhba-banner__card { background: var(--nb-bg); border-color: var(--nb-bg); }
+  .nukhba-banner__tag { color: var(--nb-tag); }
+  .nukhba-banner__title { color: var(--nb-title); }
+  .nukhba-banner__text { color: var(--nb-text); }
+
+  .nukhba-btn--accent,
+  .nukhba-btn--primary {
+    background: var(--nb-btn-bg);
+    color: var(--nb-btn-text);
+  }
+}
+
+/* FAQ */
+.nukhba-faq[data-nb-colors] {
+  background: var(--nb-bg);
+
+  .nukhba-section-tag { color: var(--nb-tag); }
+  .nukhba-section-title { color: var(--nb-title); }
+  .nukhba-faq__item { background: var(--nb-card-bg); }
+  .nukhba-faq__question { color: var(--nb-question); }
+  .nukhba-faq__answer p { color: var(--nb-text); }
+  .nukhba-faq__icon { color: var(--nb-icon); }
 }

@@ -50,18 +50,58 @@
       "type": "static",
       "format": "title",
       "id": "static-nukhba-title",
-      "value": "هوية نخبة"
+      "value": "الألوان الرئيسية"
+    },
+    {
+      "id": "main_colors_active",
+      "key": "e5ddfc75-cd86-5b6b-9cb8-8db9b3f1e6ee",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-paint-roller",
+      "label": "استخدام لون أساسي خاص بالثيم",
+      "description": "عند الإيقاف يؤخذ اللون الأساسي من لون المتجر في لوحة سلة.",
+      "value": false,
+      "required": false
+    },
+    {
+      "id": "main_primary_color",
+      "key": "a8d6041b-037d-5689-8eee-a9d4a2160664",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "اللون الأساسي (مثال: الأزرق)",
+      "description": "الأزرار والعناوين والأيقونات والروابط والقائمة السفلية في كل المتجر. لون الكتابة على الأزرار يُختار تلقائيًا.",
+      "value": "#1E3A8A",
+      "required": false,
+      "conditions": [
+        {
+          "id": "main_colors_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
     },
     {
       "id": "accent_color",
       "key": "53e8dc75-a6ce-5496-96cc-734049b65da0",
       "type": "string",
       "format": "color",
-      "label": "اللون الثانوي (الذهبي/التمييز)",
+      "label": "اللون الثانوي (مثال: الذهبي)",
       "icon": "sicon-paint-roller",
       "value": "#C8A96A",
       "required": false,
-      "description": "يستخدم في الشارات والأزرار الذهبية والعدّاد. اللون الأساسي يؤخذ من لون المتجر في لوحة سلة."
+      "description": "الشارات والنصوص الصغيرة أعلى العناوين وأرقام العدّاد والأزرار الذهبية والإطارات المميزة."
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "static-nukhba-main-line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-nukhba-announcement-title",
+      "value": "شريط الإعلانات"
     },
     {
       "id": "announcement_active",
@@ -98,6 +138,297 @@
       "type": "static",
       "format": "line",
       "id": "static-nukhba-line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-nukhba-typo-title",
+      "value": "الخطوط وألوان النصوص"
+    },
+    {
+      "id": "font_family",
+      "type": "items",
+      "format": "dropdown-list",
+      "icon": "sicon-format-text",
+      "label": "خط الثيم",
+      "description": "اختر خطًا للمتجر كاملًا، أو اترك «خط المتجر» لاستخدام الخط المحدد في لوحة سلة.",
+      "source": "Manual",
+      "required": true,
+      "selected": [
+        {
+          "label": "خط المتجر (من لوحة سلة)",
+          "value": "store",
+          "key": "font-family-store"
+        }
+      ],
+      "options": [
+        {
+          "label": "خط المتجر (من لوحة سلة)",
+          "value": "store",
+          "key": "font-family-store"
+        },
+        {
+          "label": "Cairo - القاهرة",
+          "value": "cairo",
+          "key": "font-family-cairo"
+        },
+        {
+          "label": "Tajawal - تجوال",
+          "value": "tajawal",
+          "key": "font-family-tajawal"
+        },
+        {
+          "label": "IBM Plex Sans Arabic",
+          "value": "ibm-plex-sans-arabic",
+          "key": "font-family-ibm-plex-sans-arabic"
+        },
+        {
+          "label": "Almarai - المراعي",
+          "value": "almarai",
+          "key": "font-family-almarai"
+        },
+        {
+          "label": "Noto Kufi Arabic - كوفي",
+          "value": "noto-kufi-arabic",
+          "key": "font-family-noto-kufi-arabic"
+        }
+      ]
+    },
+    {
+      "id": "custom_colors_active",
+      "key": "90d64c3f-11de-5b21-8903-81adc6bfb15e",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-paint-roller",
+      "label": "تفعيل ألوان النصوص المخصصة",
+      "description": "عند الإيقاف تُستخدم ألوان الثيم الافتراضية.",
+      "value": false,
+      "required": false
+    },
+    {
+      "id": "heading_color",
+      "key": "0af9dd3f-9e59-5c14-a3eb-532b4cdbcd44",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون العناوين",
+      "description": "عناوين الأقسام وعنوان الواجهة الرئيسية.",
+      "value": "#0F172A",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_colors_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "text_color",
+      "key": "297ce9ec-e00e-5ac1-a767-3c634e38d403",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون النصوص",
+      "description": "النص العام في المتجر والأوصاف تحت العناوين.",
+      "value": "#475569",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_colors_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "button_bg_color",
+      "key": "cacc14b2-a307-51b9-8067-13d896718b27",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون خلفية الأزرار",
+      "description": "خلفية الأزرار الرئيسية (مثل «تسوق الآن» و«أضف للسلة») وإطار الأزرار المحددة.",
+      "value": "#0F172A",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_colors_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "icon_color",
+      "key": "a3f1aee4-a859-52e6-8fb7-8c994fc008d8",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون الأيقونات",
+      "description": "أيقونات رأس الصفحة وشريط الجوال السفلي وأيقونات المزايا والأسئلة الشائعة.",
+      "value": "#334155",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_colors_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "button_text_color",
+      "key": "dbb1d64f-0091-542d-ac18-03d58e1f3b32",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون نص الأزرار",
+      "description": "لون الكتابة على الأزرار والعناصر الملوّنة باللون الأساسي.",
+      "value": "#FFFFFF",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_colors_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "static-nukhba-typo-line"
+    },
+    {
+      "type": "static",
+      "format": "title",
+      "id": "static-nukhba-bg-title",
+      "value": "ألوان الخلفيات"
+    },
+    {
+      "id": "custom_bg_active",
+      "key": "3df2a59d-d0d4-5c9e-85d8-d32cb0e461b0",
+      "type": "boolean",
+      "format": "switch",
+      "icon": "sicon-paint-roller",
+      "label": "تفعيل ألوان الخلفيات المخصصة",
+      "description": "عند الإيقاف تُستخدم خلفيات الثيم الافتراضية.",
+      "value": false,
+      "required": false
+    },
+    {
+      "id": "menu_icon_bg_color",
+      "key": "1815a8b8-14f8-58f0-b95b-1c2ea5c2bf2a",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون خلفية أيقونات القائمة",
+      "description": "خلفية الأيقونة النشطة في القائمة السفلية للجوال، وخلفية أيقونات رأس الصفحة عند التمرير، وخلفية أيقونات المزايا.",
+      "value": "#0F172A",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_bg_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "header_bg_color",
+      "key": "1ae4d9cb-f347-5908-8684-9cd06f0c851d",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون خلفية رأس الصفحة",
+      "description": "الشريط الرئيسي في أعلى المتجر والشريط العلوي.",
+      "value": "#1D1F1F",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_bg_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "announcement_bg_color",
+      "key": "a2d951f8-131b-57ce-890d-a78817c5967a",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون خلفية شريط الإعلانات",
+      "description": "الشريط الصغير أعلى الصفحة.",
+      "value": "#0F172A",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_bg_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "page_bg_color",
+      "key": "4cafa135-e264-5fcd-ae07-da76d8c37334",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون خلفية الصفحة",
+      "description": "الخلفية العامة لصفحات المتجر.",
+      "value": "#FFFFFF",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_bg_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "section_bg_color",
+      "key": "70c8cd17-dd03-5713-aa90-5a82fcd4cdbe",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون خلفية الأقسام",
+      "description": "الأقسام ذات الخلفية الملونة مثل آراء العملاء.",
+      "value": "#F9FAFB",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_bg_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "footer_bg_color",
+      "key": "cf470de7-a917-5dfd-b514-0d7fd76cc7fe",
+      "type": "string",
+      "format": "color",
+      "icon": "sicon-paint-roller",
+      "label": "لون خلفية التذييل",
+      "description": "أسفل الصفحة (الروابط ومعلومات المتجر).",
+      "value": "#0E0F0F",
+      "required": false,
+      "conditions": [
+        {
+          "id": "custom_bg_active",
+          "operation": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "type": "static",
+      "format": "line",
+      "id": "static-nukhba-bg-line"
     },
     {
       "id": "product_card_layout",
@@ -658,6 +989,170 @@
           "icon": "sicon-format-text-alt",
           "value": "خصم حتى 40% على المعاطف والجاكيتات",
           "required": false
+        },
+        {
+          "id": "custom_colors",
+          "key": "8e91bc98-4d66-5f25-a3a8-f18032cbb87f",
+          "type": "boolean",
+          "format": "switch",
+          "icon": "sicon-paint-roller",
+          "label": "ألوان مخصصة لهذا العنصر",
+          "description": "عند الإيقاف يأخذ العنصر ألوان الثيم العامة.",
+          "value": false,
+          "required": false
+        },
+        {
+          "id": "bg_color",
+          "key": "7d99be8d-4934-5e97-a220-8b71f62c8a04",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون الخلفية",
+          "value": "#FFFFFF",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "tag_color",
+          "key": "ea834876-b83b-5409-8591-c6e1745dddcc",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص الصغير أعلى العنوان",
+          "value": "#8A7549",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "title_color",
+          "key": "66feea28-17c5-51fb-ae93-52165119d173",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون العنوان",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "text_color",
+          "key": "7bb9a24d-a40a-5e5e-9121-d21a649a377b",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص",
+          "value": "#64748B",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "btn_bg_color",
+          "key": "2901491b-407f-58c8-ba77-d4bec3baae80",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية الزر",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "btn_text_color",
+          "key": "9b6bdb6c-0b6a-58e8-9929-fcc4a9f71f33",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون نص الزر",
+          "value": "#FFFFFF",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "card_bg_color",
+          "key": "83bccd62-7f89-52a9-845f-097afab8eea7",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية البطاقة",
+          "value": "#FFFFFF",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "counter_bg_color",
+          "key": "dcd71b00-0d1b-58fd-9d6f-df7fc7eccd8a",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية مربعات العدّاد",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "counter_text_color",
+          "key": "2dc48ad1-3c5b-55e2-9abc-9d879e8ea626",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون أرقام العدّاد",
+          "value": "#C8A96A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
         }
       ]
     },
@@ -734,6 +1229,102 @@
               "items.icon": "↺",
               "items.title": "استبدال مجاني",
               "items.text": "خلال 14 يومًا من الاستلام"
+            }
+          ]
+        },
+        {
+          "id": "custom_colors",
+          "key": "bd2c5718-1c8f-5003-a606-30bb9d88d99b",
+          "type": "boolean",
+          "format": "switch",
+          "icon": "sicon-paint-roller",
+          "label": "ألوان مخصصة لهذا العنصر",
+          "description": "عند الإيقاف يأخذ العنصر ألوان الثيم العامة.",
+          "value": false,
+          "required": false
+        },
+        {
+          "id": "bg_color",
+          "key": "45b9ea29-c69a-5172-8094-755598427cfc",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون الخلفية",
+          "value": "#FFFFFF",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "icon_bg_color",
+          "key": "e47a3c98-d1e9-5adf-a4d3-bd518e54c8da",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية الأيقونات",
+          "value": "#F6F0E4",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "icon_color",
+          "key": "7d5cafda-d811-52ba-bfe8-b40eca436ba5",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون الأيقونات",
+          "value": "#8A7549",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "title_color",
+          "key": "1dcce4c6-0958-5691-ab3f-45fdea57d7e8",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون العنوان",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "text_color",
+          "key": "4b21e178-f54a-5a54-95f9-e9a89e4e1cad",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص",
+          "value": "#64748B",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
             }
           ]
         }
@@ -876,6 +1467,136 @@
               "items.url": "/products"
             }
           ]
+        },
+        {
+          "id": "custom_colors",
+          "key": "850e4b64-bf94-5776-b284-8bb0148f535d",
+          "type": "boolean",
+          "format": "switch",
+          "icon": "sicon-paint-roller",
+          "label": "ألوان مخصصة لهذا العنصر",
+          "description": "عند الإيقاف يأخذ العنصر ألوان الثيم العامة.",
+          "value": false,
+          "required": false
+        },
+        {
+          "id": "bg_color",
+          "key": "3b35f837-f39e-5e7c-9abe-f61111805e12",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون الخلفية",
+          "value": "#FFFFFF",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "tag_color",
+          "key": "69953c14-446a-5dec-862c-38ab3bb70bcd",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص الصغير أعلى العنوان",
+          "value": "#8A7549",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "title_color",
+          "key": "e6a66bf1-97a5-5445-86c8-f883e3270005",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون العنوان",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "card_bg_color",
+          "key": "39acd408-4633-5e75-a650-25ecf9b84dc1",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية البطاقة",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "card_text_color",
+          "key": "15bb065c-b10f-507b-827b-463918ac55ed",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون نص البطاقة",
+          "value": "#FFFFFF",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "badge_bg_color",
+          "key": "44e66312-169b-533e-a575-f8229a039ee3",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية الشارة",
+          "value": "#C8A96A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "badge_text_color",
+          "key": "d7dce7af-b30d-512b-bd11-2a645fd39e40",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون نص الشارة",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
         }
       ]
     },
@@ -1015,6 +1736,119 @@
               "label": "داكن",
               "value": "dark",
               "key": "nukhba-banner-tone-dark"
+            }
+          ]
+        },
+        {
+          "id": "custom_colors",
+          "key": "33467cfa-9b66-547e-aa7c-9c77f812fe2f",
+          "type": "boolean",
+          "format": "switch",
+          "icon": "sicon-paint-roller",
+          "label": "ألوان مخصصة لهذا العنصر",
+          "description": "عند الإيقاف يأخذ العنصر ألوان الثيم العامة.",
+          "value": false,
+          "required": false
+        },
+        {
+          "id": "bg_color",
+          "key": "e9dee016-9256-566b-b46a-d98ea847abfb",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون الخلفية",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "tag_color",
+          "key": "828fc83e-d1e0-5ffd-9a34-d778b2594642",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص الصغير أعلى العنوان",
+          "value": "#C8A96A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "title_color",
+          "key": "fb61b355-0217-51d9-aaa4-c314b60395e3",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون العنوان",
+          "value": "#FFFFFF",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "text_color",
+          "key": "697a36fb-9470-53f2-804e-ea8177a3716b",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص",
+          "value": "#CBD5E1",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "btn_bg_color",
+          "key": "7f40f3b2-f72f-5689-8923-f6ccf25eee59",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية الزر",
+          "value": "#C8A96A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "btn_text_color",
+          "key": "df55981c-8201-5a28-acf7-c26f963d50b0",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون نص الزر",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
             }
           ]
         }
@@ -2793,6 +3627,153 @@
               "stats.label": "تجهيز الطلب"
             }
           ]
+        },
+        {
+          "id": "custom_colors",
+          "key": "a157e402-5441-51d4-8ef9-fc977ba2cfd7",
+          "type": "boolean",
+          "format": "switch",
+          "icon": "sicon-paint-roller",
+          "label": "ألوان مخصصة لهذا العنصر",
+          "description": "عند الإيقاف يأخذ العنصر ألوان الثيم العامة.",
+          "value": false,
+          "required": false
+        },
+        {
+          "id": "bg_color",
+          "key": "00ba526a-8582-5679-8eae-667cc419816f",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون الخلفية",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "tag_color",
+          "key": "66dbb386-493b-56fb-8e0f-c31251dee0a7",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص الصغير أعلى العنوان",
+          "value": "#C8A96A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "title_color",
+          "key": "d52a83ef-c5ec-5df8-99c1-db911f34d3cf",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون العنوان",
+          "value": "#FFFFFF",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "text_color",
+          "key": "2ce53642-f0a6-5337-9c0c-42b4758c6130",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص",
+          "value": "#CBD5E1",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "btn_bg_color",
+          "key": "d1b9f610-15de-5b33-863e-543e18501621",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية الزر",
+          "value": "#C8A96A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "btn_text_color",
+          "key": "6b8fd62e-318a-502f-af5f-efb5f959fd31",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون نص الزر",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "stat_bg_color",
+          "key": "0e506665-6b1e-563d-82e2-fbb280260165",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية مربعات الإحصائيات",
+          "value": "#1E293B",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "stat_color",
+          "key": "b29c6894-770c-5382-93e0-d81f9cf8cbea",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون أرقام الإحصائيات",
+          "value": "#C8A96A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
         }
       ]
     },
@@ -3056,6 +4037,136 @@
             {
               "items.question": "كم تستغرق مدة الشحن والتوصيل؟",
               "items.answer": "نجهّز الطلب خلال 24 ساعة، والتوصيل داخل المدن الرئيسية من 1 إلى 3 أيام عمل، ولباقي المناطق من 3 إلى 5 أيام."
+            }
+          ]
+        },
+        {
+          "id": "custom_colors",
+          "key": "aa6deb3a-1d21-54f0-9011-d6635822cbee",
+          "type": "boolean",
+          "format": "switch",
+          "icon": "sicon-paint-roller",
+          "label": "ألوان مخصصة لهذا العنصر",
+          "description": "عند الإيقاف يأخذ العنصر ألوان الثيم العامة.",
+          "value": false,
+          "required": false
+        },
+        {
+          "id": "bg_color",
+          "key": "e8342971-bbaa-526c-be6f-8830da17d6ad",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون الخلفية",
+          "value": "#FAFAFA",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "tag_color",
+          "key": "bce54824-c94f-5959-94e0-6443595b3d49",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص الصغير أعلى العنوان",
+          "value": "#8A7549",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "title_color",
+          "key": "e545f90a-2b1b-5b3e-bcc6-61fb3f31516a",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون العنوان",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "card_bg_color",
+          "key": "002f7b67-f3dd-5242-a827-fbef7382a7de",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون خلفية البطاقة",
+          "value": "#FFFFFF",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "question_color",
+          "key": "d165594f-cf77-5316-bf7e-5fe9d17b3efe",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون السؤال",
+          "value": "#0F172A",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "text_color",
+          "key": "fb86ef21-79b7-5ea4-9e2d-e0d62927a018",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون النص",
+          "value": "#64748B",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "icon_color",
+          "key": "2eda8925-a910-5e43-b9f3-24ea2500d87a",
+          "type": "string",
+          "format": "color",
+          "icon": "sicon-paint-roller",
+          "label": "لون الأيقونات",
+          "value": "#8A7549",
+          "required": false,
+          "conditions": [
+            {
+              "id": "custom_colors",
+              "operation": "=",
+              "value": true
             }
           ]
         }

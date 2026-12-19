@@ -1,5 +1,6 @@
 import { memo, useState } from 'react';
 import { SectionHeader } from '../../nukhba/SectionHeader';
+import { nukhbaBlockColors } from '../../../lib/nukhbaBlockColors';
 
 interface FaqItem {
   question?: string;
@@ -17,7 +18,7 @@ export const NukhbaFaq = memo(function NukhbaFaq({ data }: NukhbaFaqProps) {
   if (!items.length) return null;
 
   return (
-    <div className="nukhba-faq">
+    <div className="nukhba-faq" {...nukhbaBlockColors(data, 'faq')}>
       <div className="container nukhba-faq__container">
         <SectionHeader tag={data.tag} title={data.title} center />
         <div className="nukhba-faq__list">

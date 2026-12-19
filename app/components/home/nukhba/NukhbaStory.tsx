@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
+import { nukhbaBlockColors } from '../../../lib/nukhbaBlockColors';
 
 interface StatItem {
   value?: string;
@@ -24,7 +25,7 @@ export const NukhbaStory = memo(function NukhbaStory({ data }: NukhbaStoryProps)
   if (!data.title && !stats.length) return null;
 
   return (
-    <div className="nukhba-story">
+    <div className="nukhba-story" {...nukhbaBlockColors(data, 'story')}>
       <div className="container nukhba-story__grid">
         <div>
           {data.tag && <span className="nukhba-section-tag">{data.tag}</span>}
